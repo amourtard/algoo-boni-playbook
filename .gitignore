@@ -1,0 +1,8 @@
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.zip
+.env
+.env.*
