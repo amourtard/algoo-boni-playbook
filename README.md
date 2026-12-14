@@ -38,5 +38,6 @@
 - [2화 · 한준호 청문회 총정리](https://www.youtube.com/shorts/xs_3QUmZiRA) — 여러 쟁점을 묶는 종합편
 - [3화 · 교통위반 26건과 실제 운전자](https://www.youtube.com/shorts/I15fMUWBoaY) — 숫자와 당사자 답변을 연결하는 단일 쟁점편
 - [4화 · 청문회 쟁점 속독](https://www.youtube.com/shorts/_vspKJ1gxdw) — 진행 번호와 한 줄 답변을 쓰는 빠른 편집
+- [5화 · 한준호 임명, 대통령은 무엇을 보고 결정했나](https://www.youtube.com/shorts/qyomdtpX2SY) — 청문보고서 채택과 같은 날 임명 재가를 대비해 보여주고, 직무 검증을 근거로 임명 판단을 묻는 55초 후속편
 
 [제작 기획서 양식](episode-template.md)
