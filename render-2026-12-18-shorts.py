@@ -3,22 +3,20 @@ from pathlib import Path
 import subprocess
 import wave
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 FFMPEG = r"C:\Program Files\VMS\ffmpeg.exe"
 FONT = r"C:\Windows\Fonts\malgunbd.ttf"
 EPISODES = {
     "cabinet": (
-        "내각 구성 검증", "#F9D54A",
+        "교육부 장관 공석", "#F9D54A",
         [
-            (0, "2년째 미완성?", "이재명 정부 내각", "최초 구성 날짜부터 확인", "검증 대상 · 온라인 주장"),
-            (5.1, "2025.09.15", "1기 내각 구성 완료", "최교진 교육부 · 원민경 여성가족부", "연합뉴스 · 2025.09.15"),
-            (15.5, "2026.11.23", "후임 후보자 4명 지명", "외교 · 통일 · 행안 · 문체", "청와대 브리핑 · 2026.11.23"),
-            (26.5, "2026.12.14", "한준호 · 강유정", "행정안전부 · 문화체육관광부", "비즈니스포스트 · 2026.12.14"),
-            (30.0, "2026.12.17", "임웅순 임명안 재가", "외교부 장관", "헤럴드경제 · 2026.12.17"),
-            (34.2, "2026.12.18", "홍익표 보고서 기한", "통일부 후보자 청문보고서 재송부", "연합뉴스 · 2026.12.16"),
-            (39.2, "날짜가 다르다", "최초 구성은 2025년 9월", "후임 인선은 자리별로 확인", "청와대 브리핑 · 연합뉴스"),
+            (0, "수능 사흘 뒤 사퇴", "교육부 장관의 빈자리", "지금 누가 맡고 있을까?", "연합뉴스 · 2026.11.22"),
+            (8.9, "11월 22일", "최교진 장관 면직", "수능 관리 혼란 뒤 사의", "연합뉴스 · 매일신문 · 2026.11.22"),
+            (18.6, "장관 직무대행", "최은옥 교육부 차관", "교육부 공식 보도자료에서 확인", "교육부 · 2026.12.03"),
+            (25.6, "12월 16일", "후임 공석 이어져", "교육부 장관 자리 한 달 가까이 공석", "더팩트 · 2026.12.16"),
+            (33.9, "2025년 9월", "첫 내각 구성 완료", "이후 최교진 장관이 물러나며 공석", "연합뉴스 · 2025.09.15 및 2026.11.22"),
         ],
     ),
     "k-bonus": (
@@ -39,13 +37,23 @@ EPISODES = {
 def render(name):
     topic, accent, frames = EPISODES[name]
     folder = ROOT / f"ep-{name}"
-    voice = folder / "voice.wav"
+    voice = folder / ("voice-v2.wav" if name == "cabinet" else "voice.wav")
     with wave.open(str(voice), "rb") as audio:
         duration = audio.getnframes() / audio.getframerate()
+
+    with Image.open(ROOT / "ep-cabinet" / "broll-source.png") as diptych:
+        mid = diptych.width // 2
+        left, right = (0, mid) if name == "cabinet" else (mid, diptych.width)
+        photo = diptych.crop((left + 2, 0, right - 2, diptych.height))
 
     entries = []
     for index, (start, display, headline, detail, source) in enumerate(frames):
         image = Image.new("RGB", (1080, 1920), "#10192A")
+        show_photo = index % 2 == 0
+        if show_photo:
+            offset_x = 0.25 if index == 0 else 0.68
+            backdrop = ImageOps.fit(photo, image.size, centering=(offset_x, 0.49))
+            image = Image.blend(backdrop, image, 0.33)
         draw = ImageDraw.Draw(image)
 
         def label(x, y, content, size, color, width=870, anchor="lm"):
@@ -55,8 +63,14 @@ def render(name):
                 font = ImageFont.truetype(FONT, size)
             draw.text((x, y), content, font=font, fill=color, anchor=anchor)
 
-        for y in range(240, 1650, 86):
-            draw.line((0, y, 1080, y), fill="#172238")
+        if show_photo:
+            draw.rounded_rectangle((58, 90, 810, 273), radius=24, fill="#10192A")
+            draw.rounded_rectangle((55, 536, 983, 724), radius=24, fill="#10192A")
+            draw.rounded_rectangle((58, 1379, 965, 1516), radius=18, fill="#10192A")
+            label(77, 1490, "AI 재연 이미지", 30, "#FBFBFB")
+        else:
+            for y in range(240, 1650, 86):
+                draw.line((0, y, 1080, y), fill="#172238")
         draw.rectangle((0, 0, 1080, 10), fill=accent)
         label(77, 151, "알고 보니", 58, accent)
         label(77, 236, topic, 44, "#DBE5F3")
@@ -75,7 +89,7 @@ def render(name):
 
     entries.append(f"file '{filename}'")
     (folder / "frames.txt").write_text("\n".join(entries) + "\n", encoding="ascii")
-    output = folder / f"algoo-boni-{name}-review.mp4"
+    output = folder / f"algoo-boni-{name}-review-v2.mp4"
     subprocess.run(
         [FFMPEG, "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", "frames.txt",
          "-i", "voice.wav", "-vf", "fps=30", "-af", "loudnorm=I=-16:TP=-1.5:LRA=8",
