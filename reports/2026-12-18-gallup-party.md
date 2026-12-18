@@ -35,8 +35,15 @@
 
 설명 첫 문장 「한국갤럽의 2026년 12월 3주 조사에서 국민의힘 33%, 더불어민주당 32%로 집계됐습니다. 이재명 정부 출범 이후 갤럽 정례조사에서 수치상 첫 역전이며, 격차는 오차범위 안입니다.」
 
-설명에 조사기관·조사기간·대상·방식·표본오차·응답률과 위 출처를 적는다. 회의장 AI 재연 이미지와 Zephyr AI 음성을 사용했다. 게시 상태는 검수 대기.
+설명에 조사기관·조사기간·대상·방식·표본오차·응답률과 위 출처를 적는다. 회의장 AI 재연 이미지와 Zephyr AI 음성을 사용했다. 게시 상태는 아래 기록을 참조한다.
 
 ## 제작 기록
 
 PC Chrome의 Google AI Studio에서 Gemini 3.8 Flash TTS, 단일 화자 Zephyr로 생성했다. 작업 폴더 ep-poll에 원본 voice.wav, AI 재연 이미지 assembly.png, 편집 카드와 검수 MP4를 보관했다. Windows에서 python playbook-sync/render-gallup-party.py로 렌더링했다. 1080×1920, 30fps, H.264/AAC이며 전체 디코딩과 음성 신호를 확인했다.
+
+## 게시 확인 · 2026-12-18
+
+PC Chrome의 ‘알고 보니’ YouTube Studio에서 공개로 게시했다. Shorts 목록에서 공개 상태와 게시일을 확인했다. 설명에 조사 조건과 출처, 중앙선거여론조사심의위원회 링크를 넣었고 Studio에서 AI 사용을 표시했다.
+
+- 공개 URL https://youtube.com/shorts/Tw3e8eb3wQg
+- 게시 직후 Studio 목록 조회수 0회, 댓글 0개. 24시간·7일 수치는 미집계다.
