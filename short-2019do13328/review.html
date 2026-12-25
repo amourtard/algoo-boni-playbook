@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>알고 보니 | 대법관 다섯 명은 왜 반대했나 — 무음 검수본 (2019도13328)</title>
+<style>
+  :root {
+    --bg-app: #0c0f15;
+    --bg-panel: #141923;
+    --bg-card: #1b2230;
+    --border-subtle: rgba(255, 255, 255, 0.1);
+    --text-main: #f3f5f8;
+    --text-muted: #9aa4b6;
+    --accent-dissent: #e11d48;
+    --accent-dissent-soft: rgba(225, 29, 72, 0.18);
+    --accent-majority: #2563eb;
+    --accent-majority-soft: rgba(37, 99, 235, 0.2);
+    --accent-gold: #f59e0b;
+    --paper-bg: #f6f3eb;
+    --paper-ink: #171a21;
+    --font-sans: 'Pretendard', 'SUIT', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    --font-serif: 'Noto Serif KR', 'Batang', 'NanumMyeongjo', Georgia, serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--bg-app);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-shell {
+    display: grid;
+    grid-template-columns: minmax(340px, 460px) minmax(320px, 1fr);
+    gap: 24px;
+    max-width: 1220px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 20px 24px;
+    align-items: start;
+  }
+
+  /* Left column: 9:16 Stage + Transport Controls */
+  .player-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .stage-wrap {
+    width: 100%;
+    max-width: 405px;
+    aspect-ratio: 9 / 16;
+    background: #06080c;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    user-select: none;
+  }
+
+  /* Scene layers inside 9:16 stage */
+  .scene {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .scene.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .photo-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    filter: brightness(0.62) contrast(1.06);
+  }
+
+  .photo-bg.scourt {
+    object-position: center center;
+    filter: brightness(0.48) contrast(1.08);
+  }
+
+  .photo-bg.speaking {
+    object-position: 82% 22%;
+  }
+
+  .scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(8, 11, 17, 0.78) 0%,
+      rgba(8, 11, 17, 0.22) 34%,
+      rgba(8, 11, 17, 0.35) 62%,
+      rgba(8, 11, 17, 0.94) 100%
+    );
+  }
+
+  .scene-inner {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 20px 158px;
+  }
+
+  /* Top persistent badges inside 9:16 */
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(12, 16, 24, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #f8fafc;
+  }
+
+  .brand-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-gold);
+  }
+
+  .cut-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.78);
+    background: rgba(12, 16, 24, 0.72);
+    padding: 4px 9px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .credit-bar {
+    position: absolute;
+    right: 14px;
+    bottom: 134px;
+    z-index: 3;
+    font-size: 10.5px;
+    color: rgba(235, 240, 248, 0.78);
+    background: rgba(8, 10, 15, 0.72);
+    padding: 3px 8px;
+    border-radius: 4px;
+    max-width: calc(100% - 28px);
+    text-align: right;
+  }
+
+  /* Cut 1: Title hook */
+  .c1-title-block {
+    margin-top: auto;
+    margin-bottom: 18px;
+  }
+
+  .c1-kicker {
+    display: inline-block;
+    background: var(--accent-dissent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    letter-spacing: 0.02em;
+  }
+
+  .c1-headline {
+    font-size: 32px;
+    line-height: 1.22;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+    margin-bottom: 10px;
+  }
+
+  .c1-sub {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fde68a;
+    background: rgba(12, 16, 24, 0.8);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    padding: 6px 11px;
+    border-radius: 8px;
+  }
+
+  /* Cut 2: Debate context */
+  .c2-context-card {
+    margin-top: 8px;
+    background: rgba(12, 16, 24, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-left: 4px solid var(--accent-gold);
+    border-radius: 10px;
+    padding: 13px 14px;
+  }
+
+  .c2-date {
+    font-size: 12px;
+    font-weight: 800;
+    color: #fbbf24;
+    margin-bottom: 4px;
+  }
+
+  .c2-heading {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+
+  .c2-note {
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #cbd5e1;
+  }
+
+  .c2-archival-notice {
+    margin-top: auto;
+    margin-bottom: 12px;
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid rgba(251, 191, 36, 0.42);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #fef3c7;
+  }
+
+  /* Editorial dark paper scenes (Cut 3, 4, 5, 7) */
+  .doc-bg {
+    background: radial-gradient(circle at 20% 10%, #192234 0%, #0b0f17 70%);
+  }
+
+  .case-banner {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    padding: 11px 13px;
+    margin-bottom: 12px;
+  }
+
+  .case-num {
+    font-size: 12px;
+    font-weight: 800;
+    color: #93c5fd;
+    letter-spacing: 0.04em;
+    margin-bottom: 3px;
+  }
+
+  .case-title {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .boundary-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .chip {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+
+  .chip-muted {
+    background: rgba(148, 163, 184, 0.16);
+    color: #cbd5e1;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+  }
+
+  .chip-focus {
+    background: rgba(245, 158, 11, 0.2);
+    color: #fde68a;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+  }
+
+  .paper-card {
+    background: var(--paper-bg);
+    color: var(--paper-ink);
+    border-radius: 10px;
+    padding: 15px 16px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    border-top: 4px solid #334155;
+  }
+
+  .paper-card.dissent {
+    border-top-color: var(--accent-dissent);
+  }
+
+  .paper-card.majority {
+    border-top-color: var(--accent-majority);
+  }
+
+  .paper-meta {
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid rgba(23, 26, 33, 0.14);
+    padding-bottom: 6px;
+  }
+
+  .paper-quote {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    line-height: 1.62;
+    color: #111827;
+  }
+
+  .hl-red {
+    background: rgba(225, 29, 72, 0.18);
+    color: #881337;
+    font-weight: 700;
+    padding: 1px 3px;
+    border-radius: 3px;
+  }
+
+  .hl-blue {
+    background: rgba(37, 99, 235, 0.16);
+    color: #1e3a8a;
+    font-weight: 700;
+    padding: 1px 3px;
+    border-radius: 3px;
+  }
+
+  /* Persistent Opinion Banners (Cut 4 & 5) */
+  .opinion-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 13px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    font-weight: 800;
+  }
+
+  .opinion-banner.dissent {
+    background: linear-gradient(90deg, #be123c, #9f1239);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #fff;
+  }
+
+  .opinion-banner.majority {
+    background: linear-gradient(90deg, #1d4ed8, #1e40af);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #fff;
+  }
+
+  .opinion-banner .label {
+    font-size: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  .opinion-banner .count {
+    font-size: 12px;
+    background: rgba(0, 0, 0, 0.28);
+    padding: 4px 8px;
+    border-radius: 999px;
+  }
+
+  .justices-strip {
+    font-size: 12px;
+    color: #fecdd3;
+    background: rgba(225, 29, 72, 0.14);
+    border: 1px solid rgba(225, 29, 72, 0.35);
+    border-radius: 8px;
+    padding: 7px 11px;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .majority-points {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .point-box {
+    background: rgba(30, 58, 138, 0.24);
+    border: 1px solid rgba(96, 165, 250, 0.36);
+    border-radius: 10px;
+    padding: 11px 13px;
+  }
+
+  .point-box .pt-head {
+    font-size: 13px;
+    font-weight: 800;
+    color: #93c5fd;
+    margin-bottom: 4px;
+  }
+
+  .point-box .pt-body {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #e2e8f0;
+  }
+
+  /* Cut 6: Ruling & date */
+  .c6-date-badge {
+    display: inline-block;
+    background: #f59e0b;
+    color: #111827;
+    font-size: 13px;
+    font-weight: 900;
+    padding: 5px 12px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    align-self: flex-start;
+  }
+
+  .ruling-box {
+    background: rgba(11, 15, 23, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-left: 4px solid #f59e0b;
+    border-radius: 10px;
+    padding: 15px 16px;
+    margin-bottom: 12px;
+  }
+
+  .ruling-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: #fbbf24;
+    margin-bottom: 7px;
+  }
+
+  .ruling-text {
+    font-family: var(--font-serif);
+    font-size: 15.5px;
+    line-height: 1.62;
+    color: #f8fafc;
+  }
+
+  .post-note {
+    background: rgba(15, 23, 42, 0.84);
+    border: 1px solid rgba(148, 163, 184, 0.32);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #cbd5e1;
+  }
+
+  /* Cut 7: Parallel comparison & channel question */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .compare-col {
+    border-radius: 10px;
+    padding: 13px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .compare-col.dissent {
+    background: rgba(225, 29, 72, 0.16);
+    border: 1px solid rgba(244, 63, 94, 0.45);
+  }
+
+  .compare-col.majority {
+    background: rgba(37, 99, 235, 0.18);
+    border: 1px solid rgba(96, 165, 250, 0.45);
+  }
+
+  .compare-col h3 {
+    font-size: 13.5px;
+    font-weight: 800;
+  }
+
+  .compare-col.dissent h3 { color: #fda4af; }
+  .compare-col.majority h3 { color: #93c5fd; }
+
+  .compare-col p {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #f1f5f9;
+    word-break: keep-all;
+  }
+
+  .question-card {
+    margin-top: auto;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.48);
+    border-radius: 12px;
+    padding: 15px 14px;
+    text-align: center;
+  }
+
+  .question-card .q-kicker {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #fbbf24;
+    margin-bottom: 6px;
+  }
+
+  .question-card .q-main {
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1.3;
+    color: #ffffff;
+  }
+
+  /* Large 2-line max subtitle overlay */
+  .subtitle-dock {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 24px;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .subtitle-box {
+    background: rgba(6, 9, 14, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    padding: 11px 14px;
+    max-width: 100%;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  }
+
+  .subtitle-text {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.35;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    word-break: keep-all;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Progress strip at very bottom of 9:16 stage */
+  .stage-progress-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.18);
+    z-index: 12;
+  }
+
+  .stage-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent-gold);
+  }
+
+  /* Transport Controls below 9:16 stage */
+  .controls-card {
+    width: 100%;
+    max-width: 405px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 8px;
+  }
+
+  button.ctrl-btn {
+    background: #232d3f;
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  button.ctrl-btn:hover {
+    background: #2e3b52;
+  }
+
+  button.ctrl-btn.primary {
+    background: #f59e0b;
+    color: #111827;
+    border-color: #f59e0b;
+  }
+
+  button.ctrl-btn.primary:hover {
+    background: #fbbf24;
+  }
+
+  .time-readout {
+    font-variant-numeric: tabular-nums;
+    font-size: 14px;
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+
+  .seek-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  input[type="range"].seek-bar {
+    width: 100%;
+    accent-color: #f59e0b;
+    cursor: pointer;
+    height: 6px;
+  }
+
+  .cut-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Right column: Reviewer Dashboard */
+  .side-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+
+  .header-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .status-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .status-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #cbd5e1;
+  }
+
+  .status-badge.ok {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(16, 185, 129, 0.4);
+    color: #6ee7b7;
+  }
+
+  .panel-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: #93c5fd;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+  }
+
+  .script-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 14px 15px;
+  }
+
+  .script-cut-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fbbf24;
+    margin-bottom: 8px;
+  }
+
+  .script-narration {
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 10px;
+  }
+
+  .script-visual {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 8px;
+  }
+
+  .cut-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .cut-item {
+    display: grid;
+    grid-template-columns: 54px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    background: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .cut-item:hover {
+    border-color: rgba(245, 158, 11, 0.55);
+    background: #222b3c;
+  }
+
+  .cut-item.active {
+    border-color: #f59e0b;
+    background: rgba(245, 158, 11, 0.13);
+  }
+
+  .cut-item .ci-time {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #fbbf24;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cut-item .ci-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+
+  .cut-item .ci-tag {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .diag-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .diag-ok { color: #6ee7b7; font-weight: 700; }
+  .diag-err { color: #fda4af; font-weight: 700; }
+
+  @media (max-width: 860px) {
+    .app-shell {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- LEFT: 9:16 Preview Stage + Controls -->
+  <div class="player-col">
+    <div class="stage-wrap" id="stage" aria-label="9:16 무음 검수본 화면">
+      <!-- CUT 1: 0-5s -->
+      <section class="scene active" data-cut="0">
+        <img class="photo-bg" src="./assets/lee-2018-11-portrait.jpg" alt="2018년 11월 이재명 당시 경기도지사 자료사진">
+        <div class="scrim"></div>
+        <div class="scene-inner">
+          <div class="top-row">
+            <span class="brand-pill"><span class="brand-dot"></span>알고 보니</span>
+            <span class="cut-tag">CUT 1 · 0–5초</span>
+          </div>
+          <div class="c1-title-block">
+            <span class="c1-kicker">대법원 2019도13328</span>
+            <h1 class="c1-headline">친형 입원 논란<br>대법관 5명의 반대</h1>
+            <div class="c1-sub">전원합의체 7 : 5 파기환송 (2020.7.16)</div>
+          </div>
+        </div>
+        <div class="credit-bar">자료사진: 경기도 (2018.11.6 인터뷰, 공공누리 1유형)</div>
+      </section>
+
+      <!-- CUT 2: 5-12s -->
+      <section class="scene" data-cut="1">
+        <img class="photo-bg speaking" src="./assets/lee-2018-08-11-speaking.jpg" alt="2018년 8월 경기도 행사 발언 자료사진">
+        <div class="scrim"></div>
+        <div class="scene-inner">
+          <div class="top-row">
+            <span class="brand-pill"><span class="brand-dot"></span>알고 보니</span>
+            <span class="cut-tag">CUT 2 · 5–12초</span>
+          </div>
+          <div class="c2-context-card">
+            <div class="c2-date">2018.5.29 KBS · 2018.6.5 MBC</div>
+            <div class="c2-heading">경기도지사 후보자 TV 토론회</div>
+            <div class="c2-note">상대 후보자(공소외 6)가 보건소장을 통한 친형(공소외 3) 입원 절차 관여 여부를 질문한 자리</div>
+          </div>
+          <div class="c2-archival-notice">
+            <strong>화면 안내:</strong> 2018.8.11 경기도 공식 행사 자료사진 (실제 토론회 영상 및 2018년 11월 검찰 출석 장면 아님)
+          </div>
+        </div>
+        <div class="credit-bar">자료사진: 경기도청 (2018.8.11, 공공누리 1유형)</div>
+      </section>
+
+      <!-- CUT 3: 12-19s -->
+      <section class="scene doc-bg" data-cut="2">
+        <div class="scene-inner">
+          <div class="top-row">
+            <span class="brand-pill"><span class="brand-dot"></span>알고 보니</span>
+            <span class="cut-tag">CUT 3 · 12–19초</span>
+          </div>
+          <div class="case-banner">
+            <div class="case-num">대법원 2019도13328 · 쟁점 정리</div>
+            <div class="case-title">공직선거법 제250조 제1항<br>허위사실 공표 해당 여부</div>
+          </div>
+          <div class="boundary-chips">
+            <span class="chip chip-muted">직권남용 혐의: 1·2·3심 무죄</span>
+            <span class="chip chip-muted">실제 강제입원 여부와 구분</span>
+            <span class="chip chip-focus">핵심 쟁점: 토론 답변의 허위성</span>
+          </div>
+          <div class="paper-card">
+            <div class="paper-meta">
+              <span>토론회 질문·답변 요약 (비식별)</span>
+              <span>판결문 p.3, p.13</span>
+            </div>
+            <div class="paper-quote">
+              <strong>상대 후보자(공소외 6) 질문 요약:</strong><br>
+              보건소장을 통해 형님(공소외 3)을 정신병원에 입원시키려 한 것이 아닌지 질문<br><br>
+              <strong>피고인 답변:</strong><br>
+              “그런 일 없습니다.” (이후 가족의 진단 의뢰 및 본인이 최종 중단시켰다고 해명)
+            </div>
+          </div>
+        </div>
+        <div class="credit-bar">출처: 대법원 공표 판결문 2019도13328 (p.1–4, p.13–14)</div>
+      </section>
+
+      <!-- CUT 4: 19-28s -->
+      <section class="scene doc-bg" data-cut="3">
+        <div class="scene-inner">
+          <div class="top-row">
+            <span class="brand-pill"><span class="brand-dot"></span>알고 보니</span>
+            <span class="cut-tag">CUT 4 · 19–28초</span>
+          </div>
+          <div class="opinion-banner dissent">
+            <span class="label">반대의견</span>
+            <span class="count">대법관 5인 (유죄 유지 의견)</span>
+          </div>
+          <div class="justices-strip">
+            반대 대법관: 박상옥 · 이기택 · 안철상 · 이동원 · 노태악
+          </div>
+          <div class="paper-card dissent">
+            <div class="paper-meta">
+              <span>5항 반대의견 발췌 (이름 비식별)</span>
+              <span>판결문 p.20, p.32–33</span>
+            </div>
+            <div class="paper-quote">
+              “피고인은 자신의 지휘와 감독을 받고 있는 ○○구보건소장 등에게 공소외 3에 대한 정신병원 강제입원을 <span class="hl-red">지시하고 독촉하였다</span>.” (p.20)<br><br>
+              “<span class="hl-red">자신에게 불리한 지시·독촉 사실은 숨기고</span> … 전체적으로 보아 ‘입원 절차에 관여한 사실이 없다’는 취지로 발언 … <span class="hl-red">의도적으로 사실을 왜곡한 것으로서 ‘허위사실의 공표’에 해당한다</span>.” (p.32–33)
+            </div>
+          </div>
+        </div>
+        <div class="credit-bar">출처: 대법원 2019도13328, 5항 반대의견 (p.17, 20, 32–35)</div>
+      </section>
+
+      <!-- CUT 5: 28-38s -->
+      <section class="scene doc-bg" data-cut="4">
+        <div class="scene-inner">
+          <div class="top-row">
+            <span class="brand-pill"><span class="brand-dot"></span>알고 보니</span>
+            <span class="cut-tag">CUT 5 · 28–38초</span>
+          </div>
+          <div class="opinion-banner majority">
+            <span class="label">다수의견</span>
+            <span class="count">대법관 7인 (무죄 취지)</span>
+          </div>
+          <div class="majority-points">
+            <div class="point-box">
+              <div class="pt-head">근거 1 · ‘불법 강제입원’ 부인 의미 가능 (p.15)</div>
+              <div class="pt-body">상대 후보 질문에 직권남용·불법 입원 의혹이 포함돼 있다고 볼 여지가 있어, 이를 부인한 답변으로 해석 가능</div>
+            </div>
+            <div class="paper-card majority">
+              <div class="paper-meta">
+                <span>다수의견 법리 발췌 (이름 비식별)</span>
+                <span>판결문 p.11, p.15–16</span>
+              </div>
+              <div class="paper-quote">
+                “관여한 사실을 언급하지 않은 채 위와 같은 발언들을 하였다고 하더라도 … <span class="hl-blue">소극적으로 회피하거나 방어하는 취지의 답변</span>을 넘어서서 <span class="hl-blue">곧바로 적극적으로 반대사실을 공표하였다거나 전체 진술을 허위라고 평가할 수는 없다</span>.”
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="credit-bar">출처: 대법원 2019도13328, 다수의견 (p.11–17)</div>
+      </section>
+
+      <!-- CUT 6: 38-46s -->
+      <section class="scene" data-cut="5">
+        <img class="photo-bg scourt" src="./assets/supreme-court-2020-06.jpg" alt="2020년 6월 서울 서초구 대법원 청사 전경">
+        <div class="scrim"></div>
+        <div class="scene-inner">
+          <div class="top-row">
+            <span class="brand-pill"><span class="brand-dot"></span>알고 보니</span>
+            <span class="cut-tag">CUT 6 · 38–46초</span>
+          </div>
+          <span class="c6-date-badge">2020년 7월 16일 대법원 선고 시점</span>
+          <div class="ruling-box">
+            <div class="ruling-label">대법원 2019도13328 주문 (판결문 p.1)</div>
+            <div class="ruling-text">
+              “원심판결 중 유죄 부분(이유무죄 부분 포함)을 파기하고, 이 부분 사건을 수원고등법원에 환송한다.<br>검사의 나머지 상고를 기각한다.”
+            </div>
+          </div>
+          <div class="post-note">
+            <strong>이후 경과 메모:</strong> 2020.10.16 수원고법 파기환송심 무죄 선고 → 10.23 검찰 상고 포기로 확정
+          </div>
+        </div>
+        <div class="credit-bar">사진: 서울연구원 (2020.6.20, CC BY 4.0) · 판결문 p.1</div>
+      </section>
+
+      <!-- CUT 7: 46-55s -->
+      <section class="scene doc-bg" data-cut="6">
+        <div class="scene-inner">
+          <div class="top-row">
+            <span class="brand-pill"><span class="brand-dot"></span>알고 보니</span>
+            <span class="cut-tag">CUT 7 · 46–55초</span>
+          </div>
+          <div class="case-banner" style="margin-bottom: 10px;">
+            <div class="case-num">같은 답변, 엇갈린 판단 (7 : 5)</div>
+            <div class="case-title">대법관들의 시선 비교</div>
+          </div>
+          <div class="compare-grid">
+            <div class="compare-col dissent">
+              <h3>반대의견 (5인)</h3>
+              <p>지시·독촉 사실을 숨긴 적극적 사실 왜곡.<br>유권자 판단을 그르친 허위사실 공표.</p>
+            </div>
+            <div class="compare-col majority">
+              <h3>다수의견 (7인)</h3>
+              <p>의혹 제기에 대한 방어적·소극적 답변.<br>토론 표현의 자유상 처벌 불가.</p>
+            </div>
+          </div>
+          <div class="question-card">
+            <div class="q-kicker">알고 보니 · 시청자 질문</div>
+            <div class="q-main">여러분은 어디에<br>선을 긋겠습니까?</div>
+          </div>
+        </div>
+        <div class="credit-bar">출처: 대법원 2020.7.16 선고 2019도13328 전원합의체 판결</div>
+      </section>
+
+      <!-- Persistent Subtitle Overlay (max 2 lines) -->
+      <div class="subtitle-dock">
+        <div class="subtitle-box">
+          <div class="subtitle-text" id="subtitleText">대법관 다섯 명이 반대했습니다.<br>그런데 결론은 파기환송.</div>
+        </div>
+      </div>
+
+      <!-- Thin Progress Bar -->
+      <div class="stage-progress-track">
+        <div class="stage-progress-fill" id="stageProgressFill"></div>
+      </div>
+    </div>
+
+    <!-- Transport Controls -->
+    <div class="controls-card">
+      <div class="controls-row">
+        <div class="btn-group">
+          <button type="button" class="ctrl-btn primary" id="btnPlayPause">재생</button>
+          <button type="button" class="ctrl-btn" id="btnRestart">처음</button>
+        </div>
+        <div class="time-readout" id="timeReadout">00:00.0 / 00:55.0</div>
+      </div>
+      <div class="seek-wrap">
+        <input type="range" id="seekBar" class="seek-bar" min="0" max="55" step="0.05" value="0" aria-label="재생 위치 탐색바">
+        <div class="cut-ticks">
+          <span>0s</span><span>5s</span><span>12s</span><span>19s</span><span>28s</span><span>38s</span><span>46s</span><span>55s</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Reviewer Info, Active Script, Cut List, Asset Diagnostics -->
+  <div class="side-col">
+    <div class="panel">
+      <div class="header-title">알고 보니 | 대법관 다섯 명은 왜 반대했나</div>
+      <div class="status-badges">
+        <span class="status-badge ok">오프라인 단독 실행</span>
+        <span class="status-badge">무음 검수본 (Silent)</span>
+        <span class="status-badge">9:16 · 55초</span>
+        <span class="status-badge">AI 재연·인물 합성 없음</span>
+        <span class="status-badge">음성 예정: Zephyr TTS</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-label">현재 대본 및 화면 지시</div>
+      <div class="script-box">
+        <div class="script-cut-header">
+          <span id="scriptCutTitle">컷 1 · 첫 화면 훅</span>
+          <span id="scriptCutRange">0–5초</span>
+        </div>
+        <div class="script-narration" id="scriptNarration"></div>
+        <div class="script-visual" id="scriptVisual"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-label">클릭 컷 목록 (7컷)</div>
+      <div class="cut-list" id="cutList"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-label">로컬 자산·자막 자가 점검</div>
+      <div class="diag-list" id="diagList">
+        <div>자산 및 자막 줄 수 점검 중...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const TOTAL_DURATION = 55.0;
+
+  const CUTS = [
+    {
+      index: 0,
+      start: 0,
+      end: 5,
+      title: '첫 화면 훅 (5명 반대 / 파기환송)',
+      tag: '자료사진 2018.11',
+      narration: '대법관 다섯 명이 반대했습니다. 그런데 결론은 파기환송. 왜 갈렸을까요?',
+      visual: '첫 화면에 ‘친형 입원 논란 / 대법관 5명의 반대’와 당시 이재명 자료사진 (2018.11.6 경기도 인터뷰 사진, 공공누리 1유형)'
+    },
+    {
+      index: 1,
+      start: 5,
+      end: 12,
+      title: '2018년 경기도지사 후보 토론회',
+      tag: '자료사진 2018.8',
+      narration: '2018년 경기도지사 후보 토론회. 이재명 후보에게 친형의 입원 절차에 관여했느냐는 질문이 나왔습니다.',
+      visual: '2018.5.29 KBS·6.5 MBC 토론회 날짜·실제 맥락 명시. 공개 라이선스 토론 영상 부재로 2018.8.11 경기도 행사 자료사진 사용 및 비토론회·비검찰출석 명시.'
+    },
+    {
+      index: 2,
+      start: 12,
+      end: 19,
+      title: '대법원 핵심 쟁점 (허위사실 공표)',
+      tag: '판결문 p.1·3·13',
+      narration: '대법원이 따진 건, 그때의 답변이 선거법상 허위사실 공표에 해당하느냐였습니다.',
+      visual: '사건번호 2019도13328, 직권남용 무죄 및 실제 강제입원 여부와 구분 표시. 공표 판결문 p.13 질문·답변 비식별 요약.'
+    },
+    {
+      index: 3,
+      start: 19,
+      end: 28,
+      title: '반대의견 (박상옥 등 대법관 5인)',
+      tag: '반대의견 상시표시',
+      narration: '박상옥 대법관 등 다섯 명은, 지시하고 독촉한 사실을 숨겨 관여하지 않은 것처럼 말했다고 봤습니다.',
+      visual: '‘반대의견’ 상시 배너 및 대법관 5인(박상옥·이기택·안철상·이동원·노태악) 명시. 판결문 5항 p.20·32–33 핵심 구절 강조.'
+    },
+    {
+      index: 4,
+      start: 28,
+      end: 38,
+      title: '다수의견 (대법관 7인 근거)',
+      tag: '다수의견 별도표시',
+      narration: '다수의견은 달랐습니다. 불법적인 입원을 부인한 의미일 수 있고, 관여한 사실을 말하지 않았다고 곧바로 거짓을 공표했다고 볼 순 없다는 겁니다.',
+      visual: '‘다수의견’ 별도 배너. 근거 1(불법 입원 부인 해석 가능, p.15) 및 근거 2(소극적·방어적 답변 ≠ 적극적 허위 공표, p.15–16) 표시.'
+    },
+    {
+      index: 5,
+      start: 38,
+      end: 46,
+      title: '2020.7.16 대법원 파기환송 선고',
+      tag: '대법원 사진 CC BY',
+      narration: '2020년 7월 16일, 대법원은 이 부분을 유죄로 본 원심을 깨고 다시 심리하라고 돌려보냈습니다.',
+      visual: '2020.6.20 대법원 청사 사진(서울연구원 CC BY 4.0), 2020년 7월 16일 선고 시점 및 판결문 p.1 주문 원문 표시. 이후 파기환송심 무죄 확정 메모 병기.'
+    },
+    {
+      index: 6,
+      start: 46,
+      end: 55,
+      title: '두 의견 병렬 비교 & 채널 질문',
+      tag: '7:5 비교 · 질문',
+      narration: '같은 답변을 두고, 한쪽은 사실을 왜곡했다고 봤고 다른 쪽은 방어적인 답변으로 봤습니다. 여러분은 어디에 선을 긋겠습니까?',
+      visual: '반대의견(5인) vs 다수의견(7인) 병렬 비교 카드 및 채널 질문 ‘여러분은 어디에 선을 긋겠습니까?’'
+    }
+  ];
+
+  // Timed subtitles: every cue strictly <= 2 lines on 9:16 stage
+  const SUBTITLES = [
+    { start: 0.0, end: 3.1, html: '대법관 다섯 명이 반대했습니다.<br>그런데 결론은 파기환송.' },
+    { start: 3.1, end: 5.0, html: '왜 갈렸을까요?' },
+
+    { start: 5.0, end: 7.4, html: '2018년 경기도지사 후보 토론회.' },
+    { start: 7.4, end: 9.7, html: '이재명 후보에게 친형의' },
+    { start: 9.7, end: 12.0, html: '입원 절차에 관여했느냐는<br>질문이 나왔습니다.' },
+
+    { start: 12.0, end: 15.2, html: '대법원이 따진 건,<br>그때의 답변이' },
+    { start: 15.2, end: 19.0, html: '선거법상 허위사실 공표에<br>해당하느냐였습니다.' },
+
+    { start: 19.0, end: 23.2, html: '박상옥 대법관 등 다섯 명은,<br>지시하고 독촉한 사실을 숨겨' },
+    { start: 23.2, end: 28.0, html: '관여하지 않은 것처럼<br>말했다고 봤습니다.' },
+
+    { start: 28.0, end: 30.2, html: '다수의견은 달랐습니다.' },
+    { start: 30.2, end: 33.4, html: '불법적인 입원을 부인한<br>의미일 수 있고,' },
+    { start: 33.4, end: 35.6, html: '관여한 사실을 말하지 않았다고' },
+    { start: 35.6, end: 38.0, html: '곧바로 거짓을 공표했다고<br>볼 순 없다는 겁니다.' },
+
+    { start: 38.0, end: 42.2, html: '2020년 7월 16일, 대법원은<br>이 부분을 유죄로 본 원심을 깨고' },
+    { start: 42.2, end: 46.0, html: '다시 심리하라고<br>돌려보냈습니다.' },
+
+    { start: 46.0, end: 49.2, html: '같은 답변을 두고, 한쪽은<br>사실을 왜곡했다고 봤고' },
+    { start: 49.2, end: 52.1, html: '다른 쪽은 방어적인<br>답변으로 봤습니다.' },
+    { start: 52.1, end: 55.0, html: '여러분은 어디에<br>선을 긋겠습니까?' }
+  ];
+
+  const scenes = Array.from(document.querySelectorAll('.scene'));
+  const subtitleText = document.getElementById('subtitleText');
+  const stageProgressFill = document.getElementById('stageProgressFill');
+  const btnPlayPause = document.getElementById('btnPlayPause');
+  const btnRestart = document.getElementById('btnRestart');
+  const timeReadout = document.getElementById('timeReadout');
+  const seekBar = document.getElementById('seekBar');
+  const scriptCutTitle = document.getElementById('scriptCutTitle');
+  const scriptCutRange = document.getElementById('scriptCutRange');
+  const scriptNarration = document.getElementById('scriptNarration');
+  const scriptVisual = document.getElementById('scriptVisual');
+  const cutListEl = document.getElementById('cutList');
+  const diagListEl = document.getElementById('diagList');
+
+  let currentTime = 0;
+  let isPlaying = false;
+  let lastFrameTs = null;
+  let activeCutIndex = -1;
+  let rafId = null;
+
+  // Build clickable cut list
+  const cutButtons = CUTS.map((cut) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cut-item';
+    btn.dataset.cutIndex = String(cut.index);
+    btn.innerHTML =
+      '<span class="ci-time">' + cut.start + '–' + cut.end + '초</span>' +
+      '<span class="ci-title">' + (cut.index + 1) + '. ' + cut.title + '</span>' +
+      '<span class="ci-tag">' + cut.tag + '</span>';
+    btn.addEventListener('click', () => {
+      seekTo(cut.start);
+    });
+    cutListEl.appendChild(btn);
+    return btn;
+  });
+
+  function formatTime(sec) {
+    const clamped = Math.max(0, Math.min(TOTAL_DURATION, sec));
+    const mins = Math.floor(clamped / 60);
+    const rem = clamped - mins * 60;
+    const whole = Math.floor(rem);
+    const tenths = Math.floor((rem - whole) * 10);
+    return String(mins).padStart(2, '0') + ':' + String(whole).padStart(2, '0') + '.' + tenths;
+  }
+
+  function findCutIndex(t) {
+    for (let i = 0; i < CUTS.length; i++) {
+      if (t >= CUTS[i].start && t < CUTS[i].end) return i;
+    }
+    return CUTS.length - 1;
+  }
+
+  function findSubtitle(t) {
+    for (let i = 0; i < SUBTITLES.length; i++) {
+      if (t >= SUBTITLES[i].start && t < SUBTITLES[i].end) return SUBTITLES[i].html;
+    }
+    return SUBTITLES[SUBTITLES.length - 1].html;
+  }
+
+  function render() {
+    const cutIdx = findCutIndex(currentTime);
+    if (cutIdx !== activeCutIndex) {
+      activeCutIndex = cutIdx;
+      scenes.forEach((el, idx) => {
+        el.classList.toggle('active', idx === cutIdx);
+      });
+      cutButtons.forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === cutIdx);
+      });
+      const cut = CUTS[cutIdx];
+      scriptCutTitle.textContent = '컷 ' + (cut.index + 1) + ' · ' + cut.title;
+      scriptCutRange.textContent = cut.start + '–' + cut.end + '초';
+      scriptNarration.textContent = cut.narration;
+      scriptVisual.textContent = '화면 구성: ' + cut.visual;
+    }
+
+    subtitleText.innerHTML = findSubtitle(currentTime);
+    timeReadout.textContent = formatTime(currentTime) + ' / ' + formatTime(TOTAL_DURATION);
+    seekBar.value = currentTime.toFixed(2);
+    stageProgressFill.style.width = ((currentTime / TOTAL_DURATION) * 100).toFixed(2) + '%';
+    btnPlayPause.textContent = isPlaying ? '일시정지' : '재생';
+  }
+
+  function tick(ts) {
+    if (!isPlaying) return;
+    if (lastFrameTs === null) lastFrameTs = ts;
+    const dt = (ts - lastFrameTs) / 1000;
+    lastFrameTs = ts;
+    currentTime += dt;
+    if (currentTime >= TOTAL_DURATION) {
+      currentTime = TOTAL_DURATION;
+      isPlaying = false;
+      render();
+      return;
+    }
+    render();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function play() {
+    if (currentTime >= TOTAL_DURATION) currentTime = 0;
+    isPlaying = true;
+    lastFrameTs = null;
+    render();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function pause() {
+    isPlaying = false;
+    lastFrameTs = null;
+    if (rafId !== null) cancelAnimationFrame(rafId);
+    render();
+  }
+
+  function seekTo(sec) {
+    currentTime = Math.max(0, Math.min(TOTAL_DURATION, sec));
+    lastFrameTs = null;
+    render();
+  }
+
+  btnPlayPause.addEventListener('click', () => {
+    if (isPlaying) pause();
+    else play();
+  });
+
+  btnRestart.addEventListener('click', () => {
+    pause();
+    seekTo(0);
+  });
+
+  seekBar.addEventListener('input', (e) => {
+    seekTo(parseFloat(e.target.value));
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'INPUT') {
+      e.preventDefault();
+      if (isPlaying) pause();
+      else play();
+    } else if (e.code === 'ArrowRight') {
+      seekTo(currentTime + 1);
+    } else if (e.code === 'ArrowLeft') {
+      seekTo(currentTime - 1);
+    }
+  });
+
+  // Expose helper for automated testing
+  window.__reviewPlayer = {
+    seekTo,
+    play,
+    pause,
+    getState: () => ({ currentTime, isPlaying, activeCutIndex }),
+    CUTS,
+    SUBTITLES
+  };
+
+  // Run offline asset, font, cut-transition, and 2-line subtitle diagnostics
+  function runDiagnostics() {
+    const imgs = Array.from(document.querySelectorAll('.stage-wrap img'));
+    const loaded = imgs.filter((img) => img.complete && img.naturalWidth > 0);
+    const failed = imgs.filter((img) => !img.complete || img.naturalWidth === 0);
+    const fontFamily = getComputedStyle(document.body).fontFamily;
+
+    // Measure every subtitle cue against 2-line limit
+    const savedHtml = subtitleText.innerHTML;
+    const prevClamp = subtitleText.style.webkitLineClamp;
+    const prevDisplay = subtitleText.style.display;
+    subtitleText.style.webkitLineClamp = 'unset';
+    subtitleText.style.display = 'block';
+    const computedStyle = getComputedStyle(subtitleText);
+    const lineHeight = parseFloat(computedStyle.lineHeight) || 29.7;
+    const overflowCues = [];
+    SUBTITLES.forEach((cue, idx) => {
+      subtitleText.innerHTML = cue.html;
+      const h = subtitleText.getBoundingClientRect().height;
+      const estLines = Math.round(h / lineHeight);
+      if (estLines > 2 || h > lineHeight * 2.25) {
+        overflowCues.push({ idx: idx + 1, lines: estLines, text: cue.html.replace(/<br>/g, ' / ') });
+      }
+    });
+    subtitleText.style.webkitLineClamp = prevClamp;
+    subtitleText.style.display = prevDisplay;
+    subtitleText.innerHTML = savedHtml;
+
+    const lines = [];
+    if (failed.length === 0) {
+      lines.push('<div class="diag-ok">✓ 로컬 이미지 ' + loaded.length + '/' + imgs.length + ' 로드 정상 (상대경로 assets/)</div>');
+    } else {
+      lines.push('<div class="diag-err">✕ 누락 이미지: ' + failed.map((i) => i.getAttribute('src')).join(', ') + '</div>');
+    }
+    lines.push('<div class="diag-ok">✓ 오프라인 시스템 폰트 적용: ' + fontFamily.split(',')[0].replace(/['"]/g, '') + ' (외부 요청 없음)</div>');
+    if (overflowCues.length === 0) {
+      lines.push('<div class="diag-ok">✓ 자막 ' + SUBTITLES.length + '/' + SUBTITLES.length + '개 모두 2줄 이내 검증 통과</div>');
+    } else {
+      lines.push('<div class="diag-err">✕ 2줄 초과 자막: ' + overflowCues.map((c) => '#' + c.idx + '(' + c.lines + '줄)').join(', ') + '</div>');
+    }
+    lines.push('<div class="diag-ok">✓ 컷 전환 ' + CUTS.length + '컷 (0–55초) 준비 완료</div>');
+    diagListEl.innerHTML = lines.join('');
+  }
+
+  function applyInitialHash() {
+    const m = (window.location.hash || '').match(/t=([0-9.]+)/);
+    if (m) {
+      const t = parseFloat(m[1]);
+      if (!Number.isNaN(t)) currentTime = Math.max(0, Math.min(TOTAL_DURATION, t));
+    }
+  }
+
+  window.addEventListener('hashchange', () => {
+    applyInitialHash();
+    render();
+  });
+
+  window.addEventListener('load', () => {
+    applyInitialHash();
+    render();
+    runDiagnostics();
+  });
+  applyInitialHash();
+  render();
+})();
+</script>
+</body>
+</html>
