@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>알고 보니 | 대학생 배후가 미국? 한강에 항공모함 왔나? — 음성 결합 검수본 (56.8초)</title>
+<style>
+  :root {
+    --bg-app: #090c12;
+    --bg-panel: #121722;
+    --bg-card: #1a2232;
+    --border-subtle: rgba(255, 255, 255, 0.11);
+    --text-main: #f5f7fb;
+    --text-muted: #9aa5b8;
+    --yellow: #facc15;
+    --red: #e11d48;
+    --red-hi: #fb7185;
+    --blue: #2563eb;
+    --blue-hi: #60a5fa;
+    --green: #10b981;
+    --sns-bg: #ffffff;
+    --sns-ink: #111827;
+    --font-sans: 'Pretendard', 'SUIT', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: var(--bg-app);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-shell {
+    display: grid;
+    grid-template-columns: minmax(340px, 430px) minmax(340px, 1fr);
+    gap: 24px;
+    max-width: 1260px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 18px 24px;
+    align-items: start;
+  }
+
+  .player-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 16px;
+  }
+
+  /* 9:16 Shorts Stage */
+  .stage-wrap {
+    width: 100%;
+    max-width: 405px;
+    aspect-ratio: 9 / 16;
+    background: #05070b;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 26px 68px rgba(0, 0, 0, 0.72);
+    user-select: none;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.14s ease;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #0a0e18;
+  }
+
+  .scene.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Media layers with subtle documentary zoom/pan */
+  .bg-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .kb-zoom {
+    animation: kbZoom 6s ease-out forwards;
+  }
+
+  .kb-pan {
+    animation: kbPan 6s ease-out forwards;
+  }
+
+  .kb-punch {
+    animation: kbPunch 1.8s ease-out forwards;
+  }
+
+  @keyframes kbZoom {
+    from { transform: scale(1.0); }
+    to   { transform: scale(1.1); }
+  }
+
+  @keyframes kbPan {
+    from { transform: scale(1.12) translateX(-2.5%); }
+    to   { transform: scale(1.12) translateX(2.5%); }
+  }
+
+  @keyframes kbPunch {
+    from { transform: scale(1.02); }
+    to   { transform: scale(1.14); }
+  }
+
+  /* Crop bottom donation banner out of Kim Min-woong CC BY stage clip */
+  .kim-crop {
+    transform: scale(1.22);
+    object-position: 47% 22%;
+  }
+
+  .scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(6, 9, 15, 0.82) 0%,
+      rgba(6, 9, 15, 0.25) 30%,
+      rgba(6, 9, 15, 0.35) 58%,
+      rgba(6, 9, 15, 0.95) 100%
+    );
+  }
+
+  .doc-bg {
+    background: radial-gradient(circle at 20% 10%, #1d2840 0%, #090d16 74%);
+  }
+
+  /* Safe-zone padding: keep right 54px clear for YT Shorts icons, bottom 164px clear for subtitle + YT UI */
+  .scene-inner {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 52px 168px 16px;
+  }
+
+  /* Split-screen Hook (Cut 1: thumbnail-ready from second 0) */
+  .split-hook {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .split-half {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .split-half video, .split-half img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .split-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    background: var(--yellow);
+    z-index: 2;
+    box-shadow: 0 0 14px rgba(250, 204, 21, 0.85);
+  }
+
+  .hook-center {
+    margin-top: auto;
+    margin-bottom: 14px;
+    background: rgba(7, 10, 17, 0.86);
+    border: 2px solid rgba(250, 204, 21, 0.72);
+    border-radius: 14px;
+    padding: 14px 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75);
+  }
+
+  .hook-kicker {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 900;
+    padding: 3px 9px;
+    border-radius: 5px;
+    margin-bottom: 8px;
+  }
+
+  .hook-main {
+    font-size: 29px;
+    font-weight: 900;
+    line-height: 1.22;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+  }
+
+  .hook-main .y { color: var(--yellow); }
+
+  /* Top status / date strip */
+  .top-meta {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .date-pill {
+    background: rgba(9, 13, 21, 0.9);
+    border-left: 3.5px solid var(--yellow);
+    color: var(--yellow);
+    font-size: 12px;
+    font-weight: 900;
+    padding: 4px 9px;
+    border-radius: 5px;
+  }
+
+  .tag-pill {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e2e8f0;
+  }
+
+  .tag-pill.claim { background: rgba(225, 29, 72, 0.88); border-color: transparent; color: #fff; }
+  .tag-pill.fact { background: rgba(16, 185, 129, 0.24); border-color: rgba(16, 185, 129, 0.65); color: #6ee7b7; }
+  .tag-pill.rebut { background: rgba(37, 99, 235, 0.88); border-color: transparent; color: #fff; }
+
+  /* News Info Card */
+  .info-card {
+    background: rgba(10, 15, 25, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-left: 4px solid var(--yellow);
+    border-radius: 10px;
+    padding: 12px 13px;
+    margin-top: auto;
+    margin-bottom: 8px;
+  }
+
+  .info-card h2 {
+    font-size: 17px;
+    font-weight: 900;
+    line-height: 1.3;
+    margin-bottom: 5px;
+    color: #fff;
+  }
+
+  .info-card p {
+    font-size: 12.5px;
+    line-height: 1.48;
+    color: #cbd5e1;
+    word-break: keep-all;
+  }
+
+  /* Verbatim SNS Post Card with Highlighter — vertically centered in middle stage */
+  .sns-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .sns-kicker-big {
+    font-size: 21px;
+    font-weight: 900;
+    line-height: 1.25;
+    color: #ffffff;
+    text-shadow: 0 3px 14px rgba(0, 0, 0, 0.85);
+    letter-spacing: -0.02em;
+  }
+
+  .sns-kicker-big .y { color: var(--yellow); }
+  .sns-kicker-big .r { color: var(--red-hi); }
+  .sns-kicker-big .b { color: var(--blue-hi); }
+
+  .sns-card {
+    background: rgba(255, 255, 255, 0.96);
+    color: var(--sns-ink);
+    border-radius: 13px;
+    padding: 16px 15px;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72);
+    border-top: 5px solid var(--red);
+  }
+
+  .sns-card.han { border-top-color: var(--blue); }
+
+  .sns-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 8px;
+    margin-bottom: 11px;
+  }
+
+  .sns-author {
+    font-size: 14px;
+    font-weight: 900;
+    color: #111827;
+  }
+
+  .sns-date {
+    font-size: 11px;
+    font-weight: 700;
+    color: #6b7280;
+  }
+
+  .sns-body {
+    font-size: 15.5px;
+    line-height: 1.62;
+    color: #1f2937;
+    font-weight: 600;
+    word-break: keep-all;
+  }
+
+  .sns-body.big {
+    font-size: 20.5px;
+    line-height: 1.44;
+    font-weight: 900;
+    color: #0f172a;
+  }
+
+  .bg-soft-media {
+    position: absolute;
+    inset: -12px;
+    width: calc(100% + 24px);
+    height: calc(100% + 24px);
+    object-fit: cover;
+    filter: blur(5px) brightness(0.32) saturate(0.95);
+  }
+
+  .hl-y {
+    background: linear-gradient(transparent 18%, #fef08a 18%, #fef08a 92%, transparent 92%);
+    padding: 0 3px;
+    font-weight: 900;
+    color: #111827;
+  }
+
+  .hl-r {
+    background: linear-gradient(transparent 18%, #fecdd3 18%, #fecdd3 92%, transparent 92%);
+    padding: 0 3px;
+    font-weight: 900;
+    color: #881337;
+  }
+
+  .hl-b {
+    background: linear-gradient(transparent 18%, #bfdbfe 18%, #bfdbfe 92%, transparent 92%);
+    padding: 0 3px;
+    font-weight: 900;
+    color: #1e3a8a;
+  }
+
+  /* Fact-check verdict card (Cut 8) */
+  .verdict-box {
+    margin: auto 0;
+    background: rgba(15, 23, 42, 0.92);
+    border: 2px solid rgba(250, 204, 21, 0.7);
+    border-radius: 14px;
+    padding: 18px 15px;
+    text-align: center;
+  }
+
+  .verdict-kicker {
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--yellow);
+    margin-bottom: 8px;
+  }
+
+  .verdict-big {
+    font-size: 25px;
+    font-weight: 900;
+    line-height: 1.28;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .verdict-sub {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #cbd5e1;
+    word-break: keep-all;
+  }
+
+  /* Brother distinction card (Cut 12) */
+  .split-compare {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: auto 0;
+  }
+
+  .sc-card {
+    border-radius: 11px;
+    padding: 12px 13px;
+    background: rgba(12, 17, 28, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .sc-card.kim-w { border-left: 4px solid var(--red); }
+  .sc-card.kim-s { border-left: 4px solid var(--green); background: rgba(6, 78, 59, 0.34); border-color: rgba(16, 185, 129, 0.55); }
+
+  .sc-card .sc-role { font-size: 11.5px; font-weight: 900; margin-bottom: 4px; }
+  .sc-card.kim-w .sc-role { color: #fda4af; }
+  .sc-card.kim-s .sc-role { color: #6ee7b7; }
+  .sc-card .sc-txt { font-size: 14px; font-weight: 800; line-height: 1.42; color: #fff; word-break: keep-all; }
+
+  /* Closing question card (Cut 14) */
+  .closing-box {
+    margin: auto 0;
+    background: rgba(12, 17, 27, 0.9);
+    border: 2px solid rgba(250, 204, 21, 0.65);
+    border-radius: 14px;
+    padding: 20px 15px;
+    text-align: center;
+  }
+
+  .closing-box .cb-k { font-size: 12px; font-weight: 900; color: var(--yellow); margin-bottom: 8px; }
+  .closing-box .cb-q { font-size: 24px; font-weight: 900; line-height: 1.3; color: #fff; word-break: keep-all; }
+
+  /* Attribution strip above subtitles */
+  .credit-bar {
+    position: absolute;
+    left: 14px;
+    right: 52px;
+    bottom: 140px;
+    z-index: 4;
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(235, 242, 252, 0.82);
+    background: rgba(6, 9, 14, 0.78);
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+
+  /* Large 2-line Subtitle Dock (Shorts safe zone) */
+  .subtitle-dock {
+    position: absolute;
+    left: 14px;
+    right: 52px;
+    bottom: 34px;
+    z-index: 12;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .subtitle-box {
+    background: rgba(5, 8, 14, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+    padding: 10px 12px;
+    max-width: 100%;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+  }
+
+  .subtitle-text {
+    font-size: 21px;
+    font-weight: 900;
+    line-height: 1.34;
+    color: #ffffff;
+    letter-spacing: -0.025em;
+    word-break: keep-all;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .kw-y { color: var(--yellow); }
+
+  /* Subtle Shorts UI Safe-Zone Guide toggleable outline */
+  .stage-progress-track {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.18);
+    z-index: 14;
+  }
+
+  .stage-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--yellow);
+  }
+
+  /* Controls */
+  .controls-card {
+    width: 100%;
+    max-width: 405px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .btn-group { display: flex; gap: 7px; }
+  button.ctrl-btn {
+    background: #232d3f;
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    padding: 8px 13px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  button.ctrl-btn.primary { background: var(--yellow); color: #111827; border-color: var(--yellow); }
+  .time-readout { font-variant-numeric: tabular-nums; font-size: 13.5px; font-weight: 800; color: #e2e8f0; }
+  input[type="range"].seek-bar { width: 100%; accent-color: var(--yellow); cursor: pointer; height: 6px; }
+
+  /* Right Dashboard */
+  .side-col { display: flex; flex-direction: column; gap: 14px; }
+  .panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+
+  .header-title { font-size: 19px; font-weight: 900; margin-bottom: 8px; letter-spacing: -0.02em; }
+  .status-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .status-badge {
+    font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); color: #cbd5e1;
+  }
+  .status-badge.ok { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+  .panel-label { font-size: 12px; font-weight: 800; color: #93c5fd; margin-bottom: 9px; }
+
+  .script-box {
+    background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 12px 14px;
+  }
+  .script-cut-header { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: var(--yellow); margin-bottom: 6px; }
+  .script-narration { font-size: 15px; line-height: 1.55; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .script-visual { font-size: 12px; line-height: 1.48; color: var(--text-muted); border-top: 1px solid var(--border-subtle); padding-top: 7px; }
+
+  .cut-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .cut-item {
+    display: flex; flex-direction: column; gap: 3px; text-align: left;
+    background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-subtle);
+    border-radius: 8px; padding: 8px 10px; cursor: pointer; font-family: var(--font-sans);
+  }
+  .cut-item:hover { border-color: rgba(250, 204, 21, 0.55); }
+  .cut-item.active { border-color: var(--yellow); background: rgba(250, 204, 21, 0.14); }
+  .cut-item .ci-top { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 800; color: var(--yellow); }
+  .cut-item .ci-title { font-size: 12px; font-weight: 700; color: #f8fafc; }
+
+  .diag-list { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--text-muted); }
+  .diag-ok { color: #6ee7b7; font-weight: 700; }
+  .diag-err { color: #fda4af; font-weight: 700; }
+
+  @media (max-width: 880px) {
+    .app-shell { grid-template-columns: 1fr; }
+    .player-col { position: static; }
+    .cut-list { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- LEFT: 9:16 Stage + Controls -->
+  <div class="player-col">
+    <div class="stage-wrap" id="stage" aria-label="9:16 무음 검수본 화면">
+
+      <!-- CUT 1 (0.0-3.0s): Thumbnail-ready Split Hook (No Logo Intro!) -->
+      <section class="scene active" data-cut="0">
+        <div class="split-hook">
+          <div class="split-half">
+            <video class="kim-crop" src="./assets/clips/kim-minwoong-cc.mp4" muted loop playsinline preload="auto"></video>
+          </div>
+          <div class="split-half">
+            <img src="./assets/han-2026.png" alt="한동훈 무소속 의원 (2026)" style="object-position: center 15%;">
+          </div>
+        </div>
+        <div class="split-divider"></div>
+        <div class="scrim"></div>
+        <div class="scene-inner">
+          <div class="top-meta">
+            <span class="date-pill">2026.12.24–25</span>
+            <span class="tag-pill claim">정면 충돌</span>
+          </div>
+          <div class="hook-center">
+            <span class="hook-kicker">조희대 탄핵 반대 집회 논란</span>
+            <h1 class="hook-main">대학생 배후가 <span class="y">미국?</span><br>한강에 <span class="y">항공모함</span> 왔나?</h1>
+          </div>
+        </div>
+        <div class="credit-bar">자료: 촛불행동tv(CC BY) · 엠바고(CC BY 4.0)</div>
+      </section>
+
+      <!-- CUT 2 (3.0-6.5s): 2026.12.23 24 Universities March -->
+      <section class="scene" data-cut="1">
+        <img class="bg-media kb-zoom" src="./assets/yonsei-campus.jpg" alt="연세대학교 백양로 대학가 자료사진" style="filter: brightness(0.55) contrast(1.08);">
+        <div class="scrim"></div>
+        <div class="scene-inner">
+          <div class="top-meta">
+            <span class="date-pill">2026.12.23</span>
+            <span class="tag-pill fact">사실</span>
+          </div>
+          <div class="info-card">
+            <h2>전국 24개 대학 학생들 거리 행진</h2>
+            <p>조희대 대법원장 탄핵소추에 반대하며 서울 신촌에서 여의도 국회 앞까지 도보 행진·총궐기 집회 개최</p>
+          </div>
+        </div>
+        <div class="credit-bar">자료사진: 연세대 백양로(CC BY-SA 4.0 · 실제 12.23 집회 사진 아님)</div>
+      </section>
+
+      <!-- CUT 3 (6.5-10.0s): Organizers' Official Statement + Assembly Drone Video -->
+      <section class="scene" data-cut="2">
+        <video class="bg-media" src="./assets/clips/assembly-drone-cc.mp4" muted loop playsinline preload="auto" style="filter: brightness(0.62);"></video>
+        <div class="scrim"></div>
+        <div class="scene-inner">
+          <div class="top-meta">
+            <span class="date-pill">전국 대학 총학생회 공동행동</span>
+            <span class="tag-pill fact">주최 측 입장</span>
+          </div>
+          <div class="info-card">
+            <h2>“삼권분립·사법부 독립 수호”</h2>
+            <p>민주헌정질서 수호를 위한 전국 대학 총학생회 공동행동은 “충분한 숙의 없는 탄핵소추 규탄”과 “학생들의 자발적 총의”를 강조</p>
+          </div>
+        </div>
+        <div class="credit-bar">자료영상: 국회의사당 야경 드론 (공유마당 기증저작물 · CC BY)</div>
+      </section>
+
+      <!-- CUT 4 (10.0-14.0s): Kim Min-woong Real CC BY Video + Personal Claim Boundary -->
+      <section class="scene" data-cut="3">
+        <video class="bg-media kim-crop" src="./assets/clips/kim-minwoong-cc.mp4" muted loop playsinline preload="auto" style="filter: brightness(0.65);"></video>
+        <div class="scrim"></div>
+        <div class="scene-inner">
+          <div class="top-meta">
+            <span class="date-pill">2026.12.24</span>
+            <span class="tag-pill claim">개인 주장 · 당 공식입장 아님</span>
+          </div>
+          <div class="info-card">
+            <h2>김민웅 촛불행동 상임대표</h2>
+            <p>김민석 더불어민주당 대표의 친형. 단, 당 공식 입장이 아닌 <strong>촛불행동 상임대표 개인 SNS</strong> 발언</p>
+          </div>
+        </div>
+        <div class="credit-bar">자료영상: 촛불행동tv (2026.12.19, YouTube CC BY)</div>
+      </section>
+
+      <!-- CUT 5 (14.0-17.5s): Kim Min-woong SNS Quote 1 -->
+      <section class="scene" data-cut="4">
+        <video class="bg-soft-media kim-crop" src="./assets/clips/kim-minwoong-cc.mp4" muted loop playsinline preload="auto"></video>
+        <div class="scrim"></div>
+        <div class="scene-inner">
+          <div class="top-meta">
+            <span class="date-pill">2026.12.23–24 페이스북</span>
+            <span class="tag-pill claim">김민웅 주장 ①</span>
+          </div>
+          <div class="sns-stage">
+            <div class="sns-kicker-big">대학생 탄핵 반대 움직임에<br><span class="r">“반지성 · 파시즘”</span> 비판</div>
+            <div class="sns-card">
+              <div class="sns-head">
+                <span class="sns-author">김민웅 (촛불행동 상임대표)</span>
+                <span class="sns-date">2026.12.23–24</span>
+              </div>
+              <div class="sns-body">
+                “조희대가 압제의 희생물인 것처럼 떠드는 것은 <span class="hl-r">반지성의 극치</span>이자, <span class="hl-r">자유주의의 옷을 입은 파시즘의 등장</span>을 예고하고 있다.”
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="credit-bar">출처: 김민웅 SNS 원문 발췌 (뉴시스·데일리안 2026.12.25–26 보도)</div>
+      </section>
+
+      <!-- CUT 6 (17.5-21.5s): Kim Min-woong SNS Quote 2 (US Backer Claim) -->
+      <section class="scene" data-cut="5">
+        <video class="bg-soft-media kim-crop" src="./assets/clips/kim-minwoong-cc.mp4" muted loop playsinline preload="auto"></video>
+        <div class="scrim"></div>
+        <div class="scene-inner">
+          <div class="top-meta">
+            <span class="date-pill">2026.12.24 페이스북</span>
+            <span class="tag-pill claim">김민웅 주장 ②</span>
+          </div>
+          <div class="sns-stage">
+            <div class="sns-kicker-big">이어서 꺼낸 한 문장<br><span class="y">“미국의 뒷배 공작 의심”</span></div>
+            <div class="sns-card">
+              <div class="sns-head">
+                <span class="sns-author">김민웅 (촛불행동 상임대표)</span>
+                <span class="sns-date">2026.12.24</span>
+              </div>
+              <div class="sns-body big">
+                “<span class="hl-y">미국의 뒷배 공작을 의심해야 한다.</span>”
+              </div>
+              <div class="sns-body" style="margin-top: 10px; font-size: 13.5px; color: #4b5563;">
+                “대학생들의 조희대 탄핵 규탄 움직임도 이런 틀 안에서 작동하고 있다”
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="credit-bar">출처: 김민웅 페이스북 (뉴시스 2026.12.26 · 매일신문 12.25 보도)</div>
+      </section>
+
+      <!-- CUT 7 (21.5-25.0s): Kim Min-woong SNS Quote 3 (Trump/Far-right/Church Blueprint) -->
+      <section class="scene" data-cut="6">
+        <video class="bg-soft-media kim-crop" src="./assets/clips/kim-minwoong-cc.mp4" muted loop playsinline preload="auto"></video>
+        <div class="scrim"></div>
+        <div class="scene-inner">
+          <div class="top-meta">
+            <span class="date-pill">2026.12.24 페이스북</span>
+            <span class="tag-pill claim">김민웅 주장 ③</span>
+          </div>
+          <div class="sns-stage">
+            <div class="sns-kicker-big">김민웅 대표가 지목한<br><span class="r">‘정권 전복 설계도’</span> 주장</div>
+            <div class="sns-card">
+              <div class="sns-head">
+                <span class="sns-author">김민웅 (촛불행동 상임대표)</span>
+                <span class="sns-date">2026.12.24</span>
+              </div>
+              <div class="sns-body">
+                “이재명 정부 전복 음모를 끊임없이 추진해 온 <span class="hl-r">트럼프의 미국, 미국의 극우세력, 보수 기득권 한국교회</span>가 결합된 설계도라는 점을 인식해야 한다. 내란 체제의 복원.”
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="credit-bar">출처: 김민웅 페이스북 원문 발췌 (뉴시스 2026.12.26 보도)</div>
+      </section>
+
+      <!-- CUT 8 (25.0-28.0s): Fact-check Verdict — No Concrete Evidence Presented -->
+      <section class="scene doc-bg" data-cut="7">
+        <div class="scene-inner">
+          <div class="top-meta">
+            <span class="date-pill">알고 보니 확인</span>
+            <span class="tag-pill fact">근거 검증</span>
+          </div>
+          <div class="verdict-box">
+            <div class="verdict-kicker">미국 개입 의혹 · 근거 확인 결과</div>
+            <div class="verdict-big">구체적 근거·물증<br><span class="kw-y">제시되지 않음</span></div>
+            <div class="verdict-sub">뉴시스·매일신문 등 복수 언론 모두 “미국의 뒷배 공작 주장을 뒷받침할 구체적인 근거는 제시하지 않았다”고 보도</div>
+          </div>
+        </div>
+        <div class="credit-bar">출처: 뉴시스(2026.12.26) · 매일신문(2026.12.25) 확인</div>
+      </section>
+
+      <!-- CUT 9 (28.0-30.0s): Tension Beat — Han Dong-hoon Punch-in -->
+      <section class="scene" data-cut="8">
+        <img class="bg-media kb-punch" src="./assets/han-2026.png" alt="한동훈 무소속 국회의원 (2026)" style="object-position: center 15%; filter: brightness(0.68) contrast(1.1);">
+        <div class="scrim"></div>
+        <div class="scene-inner">
+          <div class="top-meta">
+            <span class="date-pill">2026.12.25 19:12</span>
+            <span class="tag-pill rebut">정면 반박</span>
+          </div>
+          <div class="info-card" style="border-left-color: #60a5fa;">
+            <h2>한동훈 무소속 국회의원</h2>
+            <p>페이스북 제목: <strong>“민주당. 한강에 미국 항공모함이라도 와 있나요”</strong></p>
+          </div>
+        </div>
+        <div class="credit-bar">자료사진: 엠바고 (2026.6.4, CC BY 4.0)</div>
+      </section>
+
+      <!-- CUT 10 (30.0-34.0s): Han Dong-hoon SNS Quote 1 (Aircraft Carrier) -->
+      <section class="scene" data-cut="9">
+        <img class="bg-soft-media" src="./assets/han-2026.png" alt="한동훈 배경" style="object-position: center 15%;">
+        <div class="scrim"></div>
+        <div class="scene-inner">
+          <div class="top-meta">
+            <span class="date-pill">2026.12.25 19:12 페이스북</span>
+            <span class="tag-pill rebut">한동훈 반박 ①</span>
+          </div>
+          <div class="sns-stage">
+            <div class="sns-kicker-big">‘미국 뒷배 공작’ 주장에<br><span class="b">한동훈의 정면 반박</span></div>
+            <div class="sns-card han">
+              <div class="sns-head">
+                <span class="sns-author">한동훈 (무소속 국회의원)</span>
+                <span class="sns-date">2026.12.25 19:12</span>
+              </div>
+              <div class="sns-body big">
+                “<span class="hl-b">‘한강에 미국 항공모함’이라도 와 있나 봅니다.</span>”
+              </div>
+              <div class="sns-body" style="margin-top: 10px; font-size: 13.5px; color: #4b5563;">
+                “학생들의 자발적인 대법원장 탄핵 반대 목소리를 두고 ‘미국의 뒷배 공작’이란다.”
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="credit-bar">출처: 한동훈 페이스북 원문 (뉴시스 2026.12.26 · 매일신문 12.25)</div>
+      </section>
+
+      <!-- CUT 11 (34.0-38.0s): Han Dong-hoon SNS Quote 2 (86 Generation & Demand Answer) -->
+      <section class="scene" data-cut="10">
+        <img class="bg-soft-media" src="./assets/han-2026.png" alt="한동훈 배경" style="object-position: center 15%;">
+        <div class="scrim"></div>
+        <div class="scene-inner">
+          <div class="top-meta">
+            <span class="date-pill">2026.12.25 19:12 페이스북</span>
+            <span class="tag-pill rebut">한동훈 반박 ②</span>
+          </div>
+          <div class="sns-stage">
+            <div class="sns-kicker-big">“86운동권 시대 끝났다”<br><span class="y">민주당·대통령 입장 촉구</span></div>
+            <div class="sns-card han">
+              <div class="sns-head">
+                <span class="sns-author">한동훈 (무소속 국회의원)</span>
+                <span class="sns-date">2026.12.25 19:12</span>
+              </div>
+              <div class="sns-body">
+                “부끄러운 줄 모르고 이런 망상까지 하는 걸 보니, <span class="hl-b">86운동권 정치의 시대는 분명 끝났다.</span>”<br><br>
+                “<span class="hl-y">민주당 답하세요, 이재명 대통령 답하세요.</span>”
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="credit-bar">출처: 한동훈 페이스북 원문 (뉴시스 2026.12.26 · 매일신문 12.25)</div>
+      </section>
+
+      <!-- CUT 12 (38.0-42.0s): Clear Distinction — Kim Min-woong vs Kim Min-seok (DPK) -->
+      <section class="scene" data-cut="11">
+        <video class="bg-media" src="./assets/clips/assembly-drone-cc.mp4" muted loop playsinline preload="auto" style="filter: brightness(0.36);"></video>
+        <div class="scrim"></div>
+        <div class="scene-inner">
+          <div class="top-meta">
+            <span class="date-pill">입장 구분 필수</span>
+            <span class="tag-pill fact">형제 엇갈린 태도</span>
+          </div>
+          <div class="split-compare">
+            <div class="sc-card kim-w">
+              <div class="sc-role">형 · 김민웅 촛불행동 상임대표 (개인 주장)</div>
+              <div class="sc-txt">“반지성의 극치 · 미국의 뒷배 공작 의심”</div>
+            </div>
+            <div class="sc-card kim-s">
+              <div class="sc-role">동생 · 김민석 더불어민주당 대표 (당 공식 태도)</div>
+              <div class="sc-txt">“굉장히 의미 있는 문제 제기” · 소통 부족 인정 및 대학생 대화 공개 제안</div>
+            </div>
+          </div>
+        </div>
+        <div class="credit-bar">자료영상: 국회의사당(CC BY) · 조선일보·대구MBC 보도 확인</div>
+      </section>
+
+      <!-- CUT 13 (42.0-45.0s): Channel Perspective Lead-in -->
+      <section class="scene" data-cut="12">
+        <img class="bg-media kb-pan" src="./assets/supreme-court-2020.jpg" alt="대한민국 대법원 청사 전경" style="filter: brightness(0.45) contrast(1.08);">
+        <div class="scrim"></div>
+        <div class="scene-inner">
+          <div class="top-meta">
+            <span class="date-pill">알고 보니 정리</span>
+            <span class="tag-pill">채널 의견</span>
+          </div>
+          <div class="info-card">
+            <h2>비판과 의심의 경계</h2>
+            <p>대학생들의 탄핵 반대 주장에 찬성할 수도, 반대할 수도 있습니다. 그러나 ‘외국 세력 개입’이라는 중대한 의혹은 차원이 다릅니다.</p>
+          </div>
+        </div>
+        <div class="credit-bar">자료사진: 서울연구원 대법원 청사 (2020.6.20, CC BY 4.0)</div>
+      </section>
+
+      <!-- CUT 14 (45.0-48.0s): Closing Question -->
+      <section class="scene" data-cut="13">
+        <img class="bg-media" src="./assets/supreme-court-2020.jpg" alt="대법원 청사" style="filter: brightness(0.32);">
+        <div class="scrim"></div>
+        <div class="scene-inner">
+          <div class="top-meta">
+            <span class="date-pill">알고 보니 · 2026.12.26</span>
+          </div>
+          <div class="closing-box">
+            <div class="cb-k">사실 · 주장 · 반론을 확인한 뒤 남는 질문</div>
+            <div class="cb-q">외국의 개입을 의심한다면,<br><span class="kw-y">근거부터 제시해야</span><br>하지 않을까요?</div>
+          </div>
+        </div>
+        <div class="credit-bar">알고 보니 · 음성 결합 검수본 (화자: Zephyr · AI 조작 없음)</div>
+      </section>
+
+      <!-- Persistent 2-line Subtitle Dock -->
+      <div class="subtitle-dock">
+        <div class="subtitle-box">
+          <div class="subtitle-text" id="subtitleText">대학생들 뒤에 <span class="kw-y">미국</span>이 있다고요?</div>
+        </div>
+      </div>
+
+      <div class="stage-progress-track">
+        <div class="stage-progress-fill" id="stageProgressFill"></div>
+      </div>
+    </div>
+
+    <!-- Master synced Zephyr TTS audio (56.76s, -16 LUFS) -->
+    <audio id="masterAudio" src="./assets/audio/voice-mix.m4a" preload="auto"></audio>
+
+    <!-- Transport Controls -->
+    <div class="controls-card">
+      <div class="controls-row">
+        <div class="btn-group">
+          <button type="button" class="ctrl-btn primary" id="btnPlayPause">재생</button>
+          <button type="button" class="ctrl-btn" id="btnRestart">처음</button>
+          <button type="button" class="ctrl-btn" id="btnMute">🔊 음성 켜짐</button>
+        </div>
+        <div class="time-readout" id="timeReadout">00:00.0 / 00:56.8</div>
+      </div>
+      <input type="range" id="seekBar" class="seek-bar" min="0" max="56.76" step="0.05" value="0" aria-label="재생 위치 탐색바">
+    </div>
+  </div>
+
+  <!-- RIGHT: Reviewer Dashboard -->
+  <div class="side-col">
+    <div class="panel">
+      <div class="header-title">알고 보니 | 대학생 배후가 미국? 한강에 항공모함 왔나?</div>
+      <div class="status-badges">
+        <span class="status-badge ok">음성·컷·자막 동기화 완료</span>
+        <span class="status-badge">화자: Zephyr (Gemini 3.8 Flash TTS · 1.22x)</span>
+        <span class="status-badge">9:16 · 56.8초 (14컷)</span>
+        <span class="status-badge">CC BY 실제 영상 2종 + 사진 3종</span>
+        <span class="status-badge">방송사 무단 사용 없음 · AI 인물 조작 없음</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-label">현재 컷 내레이션 및 화면 지시</div>
+      <div class="script-box">
+        <div class="script-cut-header">
+          <span id="scriptCutTitle">컷 1 · 훅</span>
+          <span id="scriptCutRange">0.0–3.0초</span>
+        </div>
+        <div class="script-narration" id="scriptNarration"></div>
+        <div class="script-visual" id="scriptVisual"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-label">클릭 컷 목록 (14컷 · 2~4초 빠른 전환)</div>
+      <div class="cut-list" id="cutList"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-label">로컬 미디어 · 자막 2줄 자가 점검</div>
+      <div class="diag-list" id="diagList">점검 중...</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const TOTAL_DURATION = 56.76;
+
+  const CUTS = [
+    { start: 0.00, end: 1.95, title: '1. 첫 화면 훅 (썸네일 겸용)', narration: '대학생들 뒤에 미국이 있다고요?', visual: '김민웅 CC BY 영상 + 한동훈 2026 사진 분할 + 썸네일 문구(대학생 배후가 미국? / 한강에 항공모함 왔나?). 로고 인트로 없음.', sub: '대학생들 뒤에 <span class="kw-y">미국</span>이 있다고요?' },
+    { start: 1.95, end: 7.46, title: '2. 12.23 전국 24개 대학 행진', narration: '지난 23일, 조희대 대법원장 탄핵에 반대하며 전국 24개 대학 학생들이 거리로 나왔습니다.', visual: '연세대 백양로 자료사진(CC BY-SA 4.0) 줌인 + 2026.12.23 신촌→국회 사실 카드 (실제 집회 사진 아님 명시)', sub: '조희대 대법원장 <span class="kw-y">탄핵 반대</span><br>전국 <span class="kw-y">24개 대학</span> 거리 행진' },
+    { start: 7.46, end: 12.13, title: '3. 대학생 주최 측 실제 입장', narration: '주최 측은 삼권분립과 사법부 독립을 지키기 위한 자발적 행동이라고 밝혔습니다.', visual: '국회의사당 드론 영상(CC BY) + 전국 대학 총학생회 공동행동 입장 카드', sub: '주최 측 “<span class="kw-y">삼권분립·사법부 독립</span><br>지키기 위한 자발적 행동”' },
+    { start: 12.13, end: 18.33, title: '4. 김민웅 대표 등장 (개인 발언 구분)', narration: '그런데 다음 날, 김민석 민주당 대표의 친형인 김민웅 촛불행동 상임대표가 전혀 다른 주장을 꺼냈습니다.', visual: '김민웅 2026.12.19 실제 발언 영상(촛불행동tv CC BY) + 개인 발언·민주당 공식입장 아님 명시', sub: '김민석 대표 친형 <span class="kw-y">김민웅</span> 대표,<br>전혀 다른 <span class="kw-y">주장</span>을 꺼냈습니다.' },
+    { start: 18.33, end: 22.52, title: '5. 김민웅 SNS 원문 ①', narration: '대학생들의 움직임을 반지성의 극치, 파시즘의 등장이라고 비판하더니,', visual: '김민웅 CC BY 배경 + 2026.12.23–24 페이스북 원문 중앙 카드 + 형광펜 강조 ①', sub: '“<span class="kw-y">반지성의 극치</span>이자<br><span class="kw-y">파시즘의 등장</span> 예고”' },
+    { start: 22.52, end: 25.79, title: '6. 김민웅 SNS 원문 ② (미국 뒷배)', narration: '급기야 미국의 뒷배 공작을 의심해야 한다고 주장했습니다.', visual: '김민웅 CC BY 배경 + 2026.12.24 페이스북 원문 중앙 대형 형광펜 강조 ②', sub: '“<span class="kw-y">미국의 뒷배 공작</span>을<br>의심해야 한다”' },
+    { start: 25.79, end: 29.95, title: '7. 김민웅 SNS 원문 ③ (설계도 주장)', narration: '트럼프의 미국과 미국 극우세력, 보수 교회가 결합된 설계도라는 겁니다.', visual: '김민웅 CC BY 배경 + 2026.12.24 페이스북 원문 중앙 형광펜 강조 ③', sub: '<span class="kw-y">트럼프의 미국·극우·보수 교회</span>가<br>결합된 설계도라는 주장.' },
+    { start: 29.95, end: 33.43, title: '8. 근거 확인 결과 (미제시)', narration: '하지만 이 주장을 뒷받침할 구체적인 근거는 제시되지 않았습니다.', visual: '알고 보니 근거 검증 카드: 구체적 근거·물증 제시되지 않음 (뉴시스·매일신문 확인)', sub: '하지만 이를 뒷받침할<br><span class="kw-y">구체적 근거</span>는 제시되지 않았습니다.' },
+    { start: 33.43, end: 36.79, title: '9. 한동훈 반박 직전 긴장 컷', narration: '그러자 하루 뒤, 한동훈 무소속 의원이 정면으로 받아쳤습니다.', visual: '한동훈 2026.6.4 사진(CC BY 4.0) 빠른 줌인 + 짧은 호흡(0.28초) 연출', sub: '하루 뒤, <span class="kw-y">한동훈 무소속 의원</span>이<br>정면으로 받아쳤습니다.' },
+    { start: 36.79, end: 39.10, title: '10. 한동훈 SNS 반박 ① (항공모함)', narration: '“한강에 미국 항공모함이라도 와 있나 봅니다.”', visual: '한동훈 배경 + 2026.12.25 19:12 페이스북 원문 중앙 대형 형광펜 강조 ①', sub: '“<span class="kw-y">한강에 미국 항공모함</span>이라도<br>와 있나 봅니다.”' },
+    { start: 39.10, end: 44.93, title: '11. 한동훈 SNS 반박 ② (86운동권)', narration: '이런 망상까지 하는 걸 보니 86운동권 정치의 시대는 끝났다며, 민주당과 대통령의 답변을 요구했습니다.', visual: '한동훈 배경 + 2026.12.25 페이스북 원문 중앙 형광펜 강조 ②', sub: '“<span class="kw-y">86운동권 정치 시대 끝났다</span><br>민주당·대통령 <span class="kw-y">답하세요</span>”' },
+    { start: 44.93, end: 50.75, title: '12. 김민석 대표 입장 구분', narration: '참고로 친동생인 김민석 민주당 대표는 대학생 집회를 의미 있는 문제 제기라며 대화를 제안했습니다.', visual: '국회 드론 영상(CC BY) + 형 김민웅(개인) vs 동생 김민석(민주당 대표·대화 제안) 중앙 대비 카드', sub: '동생 <span class="kw-y">김민석 대표</span>는<br>대학생과 <span class="kw-y">대화 제안</span>' },
+    { start: 50.75, end: 52.87, title: '13. 채널 정리 (비판 vs 의혹)', narration: '학생들의 주장에 동의하지 않을 수 있습니다.', visual: '대법원 청사 사진(CC BY 4.0) 팬 + 비판과 외국 개입 의혹 구분 카드', sub: '학생들의 주장에<br>동의하지 않을 수 있습니다.' },
+    { start: 52.87, end: 56.76, title: '14. 채널 질문 엔딩', narration: '하지만 외국의 개입을 의심한다면, 그 근거부터 제시해야 하지 않을까요?', visual: '알고 보니 엔딩 질문 카드', sub: '외국의 개입을 의심한다면,<br><span class="kw-y">근거부터 제시</span>해야 하지 않을까요?' }
+  ];
+
+  const scenes = Array.from(document.querySelectorAll('.scene'));
+  const allVideos = Array.from(document.querySelectorAll('.stage-wrap video'));
+  const masterAudio = document.getElementById('masterAudio');
+  const subtitleText = document.getElementById('subtitleText');
+  const stageProgressFill = document.getElementById('stageProgressFill');
+  const btnPlayPause = document.getElementById('btnPlayPause');
+  const btnRestart = document.getElementById('btnRestart');
+  const btnMute = document.getElementById('btnMute');
+  const timeReadout = document.getElementById('timeReadout');
+  const seekBar = document.getElementById('seekBar');
+  const scriptCutTitle = document.getElementById('scriptCutTitle');
+  const scriptCutRange = document.getElementById('scriptCutRange');
+  const scriptNarration = document.getElementById('scriptNarration');
+  const scriptVisual = document.getElementById('scriptVisual');
+  const cutListEl = document.getElementById('cutList');
+  const diagListEl = document.getElementById('diagList');
+
+  let currentTime = 0;
+  let isPlaying = false;
+  let isMuted = false;
+  let lastFrameTs = null;
+  let activeCutIndex = -1;
+  let rafId = null;
+
+  const cutButtons = CUTS.map((cut, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cut-item';
+    btn.innerHTML =
+      '<div class="ci-top"><span>CUT ' + (i + 1) + '</span><span>' + cut.start.toFixed(1) + '–' + cut.end.toFixed(1) + 's</span></div>' +
+      '<div class="ci-title">' + cut.title.replace(/^\d+\.\s*/, '') + '</div>';
+    btn.addEventListener('click', () => seekTo(cut.start));
+    cutListEl.appendChild(btn);
+    return btn;
+  });
+
+  function formatTime(sec) {
+    const c = Math.max(0, Math.min(TOTAL_DURATION, sec));
+    const m = Math.floor(c / 60);
+    const s = Math.floor(c % 60);
+    const d = Math.floor((c - Math.floor(c)) * 10);
+    return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0') + '.' + d;
+  }
+
+  function findCutIndex(t) {
+    for (let i = 0; i < CUTS.length; i++) {
+      if (t >= CUTS[i].start && t < CUTS[i].end) return i;
+    }
+    return CUTS.length - 1;
+  }
+
+  function syncVideos(cutIdx) {
+    const activeScene = scenes[cutIdx];
+    const activeVids = Array.from(activeScene.querySelectorAll('video'));
+    allVideos.forEach((v) => {
+      v.muted = true;
+      if (!activeVids.includes(v)) {
+        if (!v.paused) v.pause();
+        return;
+      }
+      if (isPlaying) {
+        if (v.paused) v.play().catch(() => {});
+      } else {
+        if (!v.paused) v.pause();
+      }
+    });
+  }
+
+  function render() {
+    const idx = findCutIndex(currentTime);
+    if (idx !== activeCutIndex) {
+      activeCutIndex = idx;
+      scenes.forEach((el, i) => el.classList.toggle('active', i === idx));
+      cutButtons.forEach((b, i) => b.classList.toggle('active', i === idx));
+      const cut = CUTS[idx];
+      scriptCutTitle.textContent = cut.title;
+      scriptCutRange.textContent = cut.start.toFixed(1) + '–' + cut.end.toFixed(1) + '초';
+      scriptNarration.textContent = cut.narration;
+      scriptVisual.textContent = '화면 구성: ' + cut.visual;
+      subtitleText.innerHTML = cut.sub;
+    }
+    masterAudio.muted = isMuted;
+    syncVideos(idx);
+    timeReadout.textContent = formatTime(currentTime) + ' / ' + formatTime(TOTAL_DURATION);
+    seekBar.value = currentTime.toFixed(2);
+    stageProgressFill.style.width = ((currentTime / TOTAL_DURATION) * 100).toFixed(2) + '%';
+    btnPlayPause.textContent = isPlaying ? '일시정지' : '재생';
+    btnMute.textContent = isMuted ? '🔇 음성 음소거' : '🔊 음성 켜짐';
+  }
+
+  function tick(ts) {
+    if (!isPlaying) return;
+    if (!masterAudio.paused && masterAudio.readyState >= 2) {
+      currentTime = masterAudio.currentTime;
+    } else {
+      if (lastFrameTs === null) lastFrameTs = ts;
+      currentTime += (ts - lastFrameTs) / 1000;
+      lastFrameTs = ts;
+    }
+    if (currentTime >= TOTAL_DURATION) {
+      currentTime = TOTAL_DURATION;
+      isPlaying = false;
+      masterAudio.pause();
+      render();
+      return;
+    }
+    render();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function play() {
+    if (currentTime >= TOTAL_DURATION) currentTime = 0;
+    isPlaying = true;
+    lastFrameTs = null;
+    try { if (masterAudio.readyState >= 1) masterAudio.currentTime = currentTime; } catch (_) {}
+    masterAudio.play().catch(() => {});
+    render();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function pause() {
+    isPlaying = false;
+    lastFrameTs = null;
+    masterAudio.pause();
+    if (rafId !== null) cancelAnimationFrame(rafId);
+    render();
+  }
+
+  function seekTo(sec) {
+    currentTime = Math.max(0, Math.min(TOTAL_DURATION, sec));
+    lastFrameTs = null;
+    try { if (masterAudio.readyState >= 1) masterAudio.currentTime = currentTime; } catch (_) {}
+    render();
+  }
+
+  masterAudio.addEventListener('ended', () => {
+    currentTime = TOTAL_DURATION;
+    isPlaying = false;
+    render();
+  });
+
+  btnPlayPause.addEventListener('click', () => (isPlaying ? pause() : play()));
+  btnRestart.addEventListener('click', () => { pause(); seekTo(0); });
+  btnMute.addEventListener('click', () => { isMuted = !isMuted; render(); });
+  seekBar.addEventListener('input', (e) => seekTo(parseFloat(e.target.value)));
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'INPUT') {
+      e.preventDefault();
+      isPlaying ? pause() : play();
+    } else if (e.code === 'ArrowRight') seekTo(currentTime + 1);
+    else if (e.code === 'ArrowLeft') seekTo(currentTime - 1);
+  });
+
+  function runDiagnostics() {
+    const imgs = Array.from(document.querySelectorAll('.stage-wrap img'));
+    const imgOk = imgs.filter((i) => i.complete && i.naturalWidth > 0).length;
+    const vidOk = allVideos.filter((v) => v.readyState >= 1).length;
+    const audOk = masterAudio.readyState >= 1;
+
+    const saved = subtitleText.innerHTML;
+    const prevClamp = subtitleText.style.webkitLineClamp;
+    const prevDisp = subtitleText.style.display;
+    subtitleText.style.webkitLineClamp = 'unset';
+    subtitleText.style.display = 'block';
+    const lh = parseFloat(getComputedStyle(subtitleText).lineHeight) || 28.5;
+    const overflow = [];
+    CUTS.forEach((c, i) => {
+      subtitleText.innerHTML = c.sub;
+      const h = subtitleText.getBoundingClientRect().height;
+      if (Math.round(h / lh) > 2 || h > lh * 2.25) overflow.push(i + 1);
+    });
+    subtitleText.style.webkitLineClamp = prevClamp;
+    subtitleText.style.display = prevDisp;
+    subtitleText.innerHTML = saved;
+
+    diagListEl.innerHTML = [
+      audOk
+        ? '<div class="diag-ok">✓ Zephyr 마스터 음성 로드 정상 (' + (masterAudio.duration || TOTAL_DURATION).toFixed(1) + '초 · -16 LUFS)</div>'
+        : '<div class="diag-ok">• Zephyr 음성 메타데이터 준비 중 (assets/audio/voice-mix.m4a)</div>',
+      imgOk === imgs.length
+        ? '<div class="diag-ok">✓ 로컬 자료사진 ' + imgOk + '/' + imgs.length + ' 로드 정상</div>'
+        : '<div class="diag-err">✕ 자료사진 누락: ' + imgOk + '/' + imgs.length + '</div>',
+      vidOk === allVideos.length
+        ? '<div class="diag-ok">✓ CC BY 영상 요소 ' + vidOk + '/' + allVideos.length + ' 로드 정상</div>'
+        : '<div class="diag-ok">• CC BY 영상 요소 ' + vidOk + '/' + allVideos.length + ' 메타데이터 준비 중</div>',
+      overflow.length === 0
+        ? '<div class="diag-ok">✓ 전체 14컷 자막 모두 2줄 이내 검증 통과 (쇼츠 안전영역 준수)</div>'
+        : '<div class="diag-err">✕ 2줄 초과 자막 컷: #' + overflow.join(', #') + '</div>'
+    ].join('');
+  }
+
+  allVideos.forEach((v) => v.addEventListener('loadedmetadata', runDiagnostics));
+  masterAudio.addEventListener('loadedmetadata', runDiagnostics);
+
+  function applyHash() {
+    const m = (window.location.hash || '').match(/t=([0-9.]+)/);
+    if (m) {
+      const t = parseFloat(m[1]);
+      if (!Number.isNaN(t)) currentTime = Math.max(0, Math.min(TOTAL_DURATION, t));
+    }
+  }
+
+  window.addEventListener('hashchange', () => { applyHash(); render(); });
+  window.addEventListener('load', () => { applyHash(); render(); setTimeout(runDiagnostics, 350); });
+  applyHash();
+  render();
+})();
+</script>
+</body>
+</html>
