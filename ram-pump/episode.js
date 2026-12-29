@@ -12,7 +12,7 @@ const cuts=[
 [28.3,'자동으로 반복','이 동작을 반복하면|조금씩 물이 올라갑니다.'],
 [31.5,'도착','많은 물이 내려오는 힘으로|적은 물을 끌어올리는 겁니다.'],
 [34.2,'이름 공개','바로 수격펌프입니다.']]
-const art=(window.renderWater?['dry.png','hills.png']:['style-reference.png','valley.png']).map(src=>{let a=new Image();a.src=src;return a})
+const art=(window.renderWater?['dry.png','hills.png','cutaway.png']:['style-reference.png','valley.png']).map(src=>{let a=new Image();a.src=src;return a})
 const ink='#0a2228',cream='#fff5dc',sun='#ffce76',aqua='#92f6ff',tau=Math.PI*2
 const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>.5-.5*Math.cos(Math.PI*clamp(x))
 function rect(x,y,w,h,f,r=0){c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
@@ -145,5 +145,6 @@ $('reset').onclick=()=>{pause();move(0)}
 $('seek').oninput=e=>move(+e.target.value)
 document.onkeydown=e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}}
 Promise.all(art.map(a=>a.decode())).then(()=>{ready=true;move(pos)}).catch(()=>$('script').textContent='원화 파일을 불러오지 못했습니다.')
+
 
 

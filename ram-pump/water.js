@@ -87,39 +87,6 @@ function tankScene(t){
  drop(279+(noise(j+87)-.5)*160*a,698-4*a*(1-a)*(8+noise(j+31)*34),1.1+noise(j)*1.4,140,a*550-275)
  }
 }
-function valveJet(t,shut){
- fountain(t,411,492,.5,b=>b<13.38||b>26.25?(.65+.34*clamp((b-8.8)/4.5)):0)
-}
-function inside(t,z,pressure,level,lift,shut){
- // Wave front, rising bubbles, and moving fluid in the accumulator.
- c.save();c.beginPath();c.rect(103,level,146,428-level);c.clip()
- for(let j=0;j<32;j++){
- let f=fract(noise(j)+t*(.28+noise(j+7)*.42))
- ellipse(111+noise(j+77)*128+Math.sin(j+t*4)*6,428-f*(428-level),2,2,'#b4f9ff95')
- }
- c.restore()
- if(pressure>.01){
- c.save();c.globalAlpha=pressure
- for(let j=0;j<5;j++){
- let a=fract(t*1.25+j/5)
- c.beginPath();c.ellipse(410-423*a,635,8,30,0,0,tau)
- c.lineWidth=3;c.strokeStyle='#fff1bc';c.stroke()
- }
- c.restore()
- }
- if(lift>.01)for(let j=0;j<28;j++)ellipse(153+noise(j)*46,620-fract(j/28+t*.85)*240,1,4,'#d4ffffae')
-}
-function atmosphere(t){
- c.save();c.globalCompositeOperation='screen'
- for(let i=0;i<3;i++){
- let x=395+35*i+15*Math.sin(.8*t+i)
- let beam=c.createLinearGradient(x,0,x-265,610)
- beam.addColorStop(0,'#ffdf8145');beam.addColorStop(1,'#ffc65200')
- c.beginPath();c.moveTo(x,0);c.lineTo(x+12,0);c.lineTo(x-190,610);c.lineTo(x-308,610);c.fillStyle=beam;c.fill()
- }
- for(let j=0;j<60;j++)ellipse(fract(noise(j)+t*.022)*540,fract(noise(j+71)-t*.049)*900,.4+noise(j+67)*1.45,1.5,'#ffdc889c')
- c.restore()
-}
 function leaves(t){
  for(let j=0;j<9;j++){
  let a=fract(t*.135+noise(j+50)),x=550-610*a+64*Math.sin(j+t*2),y=70+noise(j+9)*300+a*420
@@ -139,7 +106,7 @@ function rebound(t){
 function renderWater(t,i,s){
  c.save()
  if(i>=3&&i<=8){
- diagram(t)
+ paintedSection(t,i)
  }else{
  let factor=1.04+.08*Math.sin(t*.86)+.08
  let x=260+75*Math.sin(.92*t),y=440+240*Math.cos(t*.78)
@@ -152,4 +119,85 @@ function renderWater(t,i,s){
  c.restore()
 }
 
+
+
+// Front section registered to the illustrated shell in 540 x 960 coordinates.
+function wash(x,y,X,Y,...colors){
+ const g=c.createLinearGradient(x,y,X,Y)
+ colors.forEach((s,j)=>g.addColorStop(j/(colors.length-1),s));return g
+}
+function brass(x,y,w,h){
+ rect(x-1.4,y-1.4,w+2.8,h+2.8,'#191819',3)
+ rect(x,y,w,h,wash(x,y,x+w,y,'#693e25','#c18b4d','#ffe9a4','#b97a39','#673819','#edb459'),2)
+ rect(x,y,w,1.6,'#fff2be',1);rect(x,y+h-3,w,3,'#4a281bb0',1)
+}
+function poppet(x,y,a,r){
+ brass(x-5,a-39,10,40);brass(x-9,a-42,18,8)
+ brass(x-r-5,y-5,r-8,10);brass(x+13,y-5,r-8,10)
+ brass(x-21,a-5,42,10)
+}
+function paintedSection(t,i){
+ c.drawImage(art[2],0,0,540,960)
+ shade(0,175,'#021514cc','#02151400');shade(660,180,'#02151400','#021514ee')
+ const shut=ease((t-13.18)/.24)-ease((t-26)/.45)
+ const lift=ease((t-18)/.55)-ease((t-21.6)/.45)
+ const pulsePower=shut*(1-ease((t-19)/2.7))
+ const level=353-65*(ease((t-18.35)/3.3)-ease((t-22)/5.6))
+ const blue=['#073445','#107397','#36adbc','#126788','#052743']
+ const body='M-2 594 H139 Q146 594 146 586 V425 H204 V586 Q204 594 212 594 H366 Q382 594 382 580 V484 H430 V614 Q430 660 385 660 H-2Z'
+ const delivery='M243 393 H323 L550 143 V188 L341 418 H243Z'
+ c.save()
+ let mask=new Path2D(body+' '+delivery)
+ mask.roundRect(93,239,164,196,21)
+ // Fill overlapping passages individually, then clip the moving highlights.
+ c.fillStyle=wash(0,594,0,660,...blue);c.fill(new Path2D(body))
+ rect(146,420,58,175,wash(146,0,204,0,...blue))
+ rect(382,484,48,112,wash(382,0,430,0,...blue))
+ c.fillStyle='#176e89';c.fill(new Path2D(delivery))
+ rect(93,239,164,196,wash(0,239,0,level,'#231f21','#885324','#efb559'),21)
+ c.clip(mask)
+ let wave='M91 '+level
+ for(let x=92;x<=260;x+=3)wave+=' L'+x+' '+(level+Math.sin(x*.09+t*5)*2+Math.cos(x*.19-t*6)*1.25)
+ c.fillStyle=wash(0,level,0,435,'#84e6df','#2093aa','#0a4566')
+ c.fill(new Path2D(wave+' V435 H91Z'));path(wave,'#fff8da',3)
+ path('M94 429 V246 H103 V426 M246 426 V250','#fff5c728',6)
+ for(let j=0;j<50;j++){
+ let f=fract(noise(j)+t*(.2+.28*noise(50+j)))
+ ellipse(100+noise(73+j)*148+Math.sin(j+t*3)*4,431-(425-level)*f,1.6,1.9,'#dcfffdad')
+ }
+ if(pulsePower>0){
+ c.globalAlpha=pulsePower*.84;c.fillStyle=wash(0,570,0,662,'#bd4922','#ffb645','#803720');c.fill(new Path2D(body));c.globalAlpha=1
+ for(let j=0;j<5;j++){
+ let x=430-fract((t-13.18)*.51+j/5)*460
+ path('M'+x+' 593q-23 33 0 67','#fff3aaa8',3)
+ }}
+ for(let j=0;j<9;j++){
+ let d=j*4-16
+ if(shut<1)flow('M-30 '+(627+d)+' H373 Q'+(406+d)+' '+(627+d)+' '+(406+d)+' 587 V479',13*j+20*(t-8.8)**2,'#d4ffff77',1+j%3)
+ if(lift>.01)flow('M-20 '+(627+d)+' H135 Q'+(175+d)+' '+(627+d)+' '+(175+d)+' 586 V340',j*21+t*204,'#fff9cabc',2)
+ flow('M256 '+(405+d*.6)+' H331 L556 '+(158+d*.6),t*96+j*15,'#baffffac',2)
+ }
+ c.restore()
+ fountain(t,406,484,.51,b=>b<13.38||b>26.25?.55+.45*clamp((b-8.8)/4.5):0)
+ poppet(406,500,510+35*(1-shut),24);poppet(175,540,530-35*lift,29)
+ text('공기',175,(239+level)/2+7,18)
+ if(i===7)for(let x of [123,175,227])path('M'+x+' '+(level-29)+'v18 m-6 -6 l6 6 6 -6',cream,2)
+ if(i<=5||i===8)tag(404,345,shut>.7?'배수 밸브 닫힘':'배수 밸브 열림',sun)
+ else tag(289,530,lift>.3?'송수 밸브 열림':'역류 차단',sun)
+ if(i===7)tag(415,216,'물탱크로 ↑',aqua)
+ if(t>=13.42&&t<13.6)rect(0,0,540,960,'rgba(255,220,150,'+(.35*(13.6-t)/.18)+')')
+ text(['물의 가속','순간 폐쇄','수격 현상','물의 유입','공기의 팽창','밸브 복귀'][i-3],270,144,34,sun)
+ text('작동 원리도   /   느린 재연',270,724,16,cream)
+}
+function atmosphere(t){
+ c.save();c.globalCompositeOperation='screen'
+ for(let i=0;i<3;i++){
+ let x=395+35*i+15*Math.sin(.8*t+i)
+ let beam=c.createLinearGradient(x,0,x-265,610)
+ beam.addColorStop(0,'#ffdf8145');beam.addColorStop(1,'#ffc65200')
+ c.beginPath();c.moveTo(x,0);c.lineTo(x+12,0);c.lineTo(x-190,610);c.lineTo(x-308,610);c.fillStyle=beam;c.fill()
+ }
+ for(let j=0;j<60;j++)ellipse(fract(noise(j)+t*.022)*540,fract(noise(j+71)-t*.049)*900,.4+noise(j+67)*1.45,1.5,'#ffdc889c')
+ c.restore()
+}
 
