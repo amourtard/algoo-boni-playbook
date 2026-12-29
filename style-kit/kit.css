@@ -1,0 +1,13 @@
+:root{--panel:#121722;--card:#1a2232;--line:rgba(255,255,255,.11);--muted:#9aa5b8;--y:#facc15}
+*{box-sizing:border-box;margin:0;padding:0}body{background:#090c12;color:#f5f7fb;font-family:Pretendard,SUIT,"Noto Sans KR","Malgun Gothic",sans-serif}
+.shell{display:grid;grid-template-columns:minmax(320px,405px) minmax(340px,1fr);gap:36px;max-width:1240px;margin:auto;padding:18px 24px;align-items:start}
+.player{position:sticky;top:16px}canvas{display:block;width:100%;max-width:calc((100vh - 140px)*.5625);margin:auto;aspect-ratio:9/16;border-radius:18px;border:1px solid rgba(255,255,255,.16);box-shadow:0 26px 68px rgba(0,0,0,.72);cursor:pointer;background:#05070b}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}.controls{margin:12px 0 0;padding:12px 14px}
+.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}button,select{font:700 13px inherit;font-family:inherit;color:#f5f7fb;background:#1f293b;border:1px solid var(--line);border-radius:8px;padding:9px 10px;cursor:pointer}
+#play{background:var(--y);color:#161200;font-weight:900}#time{margin-left:auto;color:#cbd5e1;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+input{width:100%;margin-top:10px;accent-color:var(--y);cursor:pointer}h1{font-size:20px;margin-bottom:10px}h2{font-size:13px;color:#93c5fd;margin-bottom:10px}
+.chip{font-size:12px;font-weight:800;border:1px solid var(--line);background:#222b3b;border-radius:99px;padding:5px 10px;color:#dbe3ef}.chip.g{color:#6ee7b7;background:#10392f}
+.now{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}.now div{display:flex;justify-content:space-between;color:var(--y);font-weight:800;font-size:13px}#script{font-size:17px;font-weight:800;margin:8px 0;word-break:keep-all}#note{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:8px}
+#list{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cut{text-align:left;background:var(--card);font-size:13px}.cut span{display:flex;justify-content:space-between;color:var(--y);font-size:11px;margin-bottom:4px}.cut.active{border-color:var(--y);background:#33301f}
+.src{font-size:13px;line-height:1.7;color:var(--muted)}a{color:#93c5fd}
+@media(max-width:760px){.shell{display:block;padding:12px}.player{position:static;margin-bottom:14px}#list{grid-template-columns:1fr}}

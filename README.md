@@ -57,6 +57,8 @@
 
 [제작 기획서 양식](episode-template.md)
 
+[원화 애니메이션 톤 가이드](style-kit/GUIDE.md) — 원리·발명 이야기를 같은 그림풍과 흐름으로 만드는 방법, 공용 코드와 견본
+
 ## 게시 기록
 
 - [주차장 출입구 길막 — 대본, 소스, 렌더러와 게시 기록](short-parking-entrance/README.md)

@@ -1,0 +1,25 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>알고 보니 | 전기 없이 산을 오르는 물 — 음성 검수본 v2</title>
+<style>
+:root{--panel:#121722;--card:#1a2232;--line:rgba(255,255,255,.11);--muted:#9aa5b8;--y:#facc15}
+*{box-sizing:border-box;margin:0;padding:0}body{background:#090c12;color:#f5f7fb;font-family:Pretendard,SUIT,"Noto Sans KR","Malgun Gothic",sans-serif}
+.shell{display:grid;grid-template-columns:minmax(320px,405px) minmax(340px,1fr);gap:36px;max-width:1240px;margin:auto;padding:18px 24px;align-items:start}
+.player{position:sticky;top:16px}canvas{display:block;width:100%;max-width:calc((100vh - 140px)*.5625);margin:auto;aspect-ratio:9/16;border-radius:18px;border:1px solid rgba(255,255,255,.16);box-shadow:0 26px 68px rgba(0,0,0,.72);cursor:pointer;background:#05070b}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}.controls{margin:12px 0 0;padding:12px 14px}
+.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}button,select{font:700 13px inherit;font-family:inherit;color:#f5f7fb;background:#1f293b;border:1px solid var(--line);border-radius:8px;padding:9px 10px;cursor:pointer}
+#play{background:var(--y);color:#161200;font-weight:900}#time{margin-left:auto;color:#cbd5e1;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+input{width:100%;margin-top:10px;accent-color:var(--y);cursor:pointer}h1{font-size:20px;margin-bottom:10px}h2{font-size:13px;color:#93c5fd;margin-bottom:10px}
+.chip{font-size:12px;font-weight:800;border:1px solid var(--line);background:#222b3b;border-radius:99px;padding:5px 10px;color:#dbe3ef}.chip.g{color:#6ee7b7;background:#10392f}
+.now{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}.now div{display:flex;justify-content:space-between;color:var(--y);font-weight:800;font-size:13px}#script{font-size:17px;font-weight:800;margin:8px 0;word-break:keep-all}#note{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:8px}
+#list{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cut{text-align:left;background:var(--card);font-size:13px}.cut span{display:flex;justify-content:space-between;color:var(--y);font-size:11px;margin-bottom:4px}.cut.active{border-color:var(--y);background:#33301f}
+.src{font-size:13px;line-height:1.7;color:var(--muted)}a{color:#93c5fd}
+@media(max-width:760px){.shell{display:block;padding:12px}.player{position:static;margin-bottom:14px}#list{grid-template-columns:1fr}}
+</style></head><body><main class="shell">
+<section class="player"><canvas id="frame" width="1080" height="1920" aria-label="수격펌프 영상"></canvas><audio id="voice" src="audio/voice-mix.wav" preload="auto"></audio>
+<div class="panel controls"><div class="row"><button id="play">재생</button><button id="reset">처음</button><button id="step">+1프레임</button><select id="rate" aria-label="재생 속도"><option value=".25">0.25배</option><option value=".5">0.5배</option><option value="1" selected>1배</option></select><span id="time"></span></div>
+<input id="seek" type="range" min="0" step=".01" value="0" aria-label="재생 위치"></div></section>
+<aside><div class="panel"><h1>알고 보니 | 전기 없이 산을 오르는 물</h1><div class="row"><span class="chip g">음성·화면 검수용</span><span class="chip">음성: Google AI Studio Zephyr</span><span class="chip">9:16 · 66.1초 · 15컷</span><span class="chip">AI 생성 배경 + 코드 애니메이션</span></div></div>
+<div class="panel"><h2>현재 컷 내레이션 및 화면</h2><div class="now"><div><span id="current"></span><span id="range"></span></div><p id="script"></p><p id="note"></p></div></div>
+<div class="panel"><h2>클릭 컷 목록 (15컷)</h2><div id="list"></div></div>
+<div class="panel src">원리 확인: <a href="https://content.ces.ncsu.edu/hydraulic-ram-pumps" target="_blank">NC State Extension</a><br>실제 촬영이 아닙니다. 크기·속도·압력 색은 설명용입니다.</div></aside>
+</main><script src="water.js"></script><script src="film.js"></script></body></html>
