@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><title>알고 보니 · 수격펌프</title>
+<style>body{background:#102544;color:white;font:18px Malgun Gothic;text-align:center}video{height:72vh;aspect-ratio:9/16;border-radius:16px;display:block;margin:auto}button{padding:9px;background:#ffce37;border:none;border-radius:8px;font-weight:bold}p{margin:10px}</style>
+<video id="v" src="sample.mp4" controls loop autoplay muted playsinline></video>
+<p><button onclick="v.currentTime=0;v.play()">처음으로</button> <button onclick="v.currentTime=0">① 펌프</button> <button onclick="v.currentTime=.55">② 상승</button> <button onclick="v.currentTime=2.25">③ 물탱크</button> <span id="clock"></span></p>
+<p id="script"></p>2D 만화 · 무음 시안 · 화자 없음 · AI 실사 재연 없음
+<script>v.ontimeupdate=()=>{let t=v.currentTime;clock.textContent=t.toFixed(2)+' / 3초';document.getElementById('script').textContent=['전기 없이 물이 올라간다?! · 어? 철컥!','전기 없이 물이 올라간다?! · 슈우욱!','전기 없이 물이 올라간다?! · 콸콸!'][t<.55?0:t<2.25?1:2]}</script>
