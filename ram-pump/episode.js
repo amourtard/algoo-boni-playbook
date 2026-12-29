@@ -12,7 +12,7 @@ const cuts=[
 [28.3,'자동으로 반복','이 동작을 반복하면|조금씩 물이 올라갑니다.'],
 [31.5,'도착','많은 물이 내려오는 힘으로|적은 물을 끌어올리는 겁니다.'],
 [34.2,'이름 공개','바로 수격펌프입니다.']]
-const art=['style-reference.png','valley.png'].map(src=>{let a=new Image();a.src=src;return a})
+const art=(window.renderWater?['dry.png','hills.png']:['style-reference.png','valley.png']).map(src=>{let a=new Image();a.src=src;return a})
 const ink='#0a2228',cream='#fff5dc',sun='#ffce76',aqua='#92f6ff',tau=Math.PI*2
 const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>.5-.5*Math.cos(Math.PI*clamp(x))
 function rect(x,y,w,h,f,r=0){c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
@@ -71,9 +71,9 @@ function diagram(t){
  text('공기',176,(level+252)/2+6,17)
  if(z>18&&z<26)for(let x of [125,176,227])path('M'+x+' '+(level-32)+'v21 m-6 -6 l6 6 6 -6',sun,3)
  let waste='M-35 635 H380 Q411 635 411 604 V503'
- if(shut<.99){
+ if(window.renderWater)valveJet(t,shut);if(shut<.99){
  flow(waste,24*(z-8.8)**2,aqua,6)
- for(let i=0;i<38;i++){
+ if(!window.renderWater)for(let i=0;i<38;i++){
  let a=(i*.618+t*2)%1
  ellipse(411+Math.sin(i*5)*a*95,491-a*300+310*a*a,2,5,cream)}
  }
@@ -87,7 +87,7 @@ function diagram(t){
  let a=y+dy+(x===411?12:-12)
  rect(x-5,a-45,10,46,'#dda465');rect(x-33,a-7,66,14,'#402b1c',4);rect(x-31,a-6,62,9,sun,3)
  }
- if(z>=25.4)tag(404,351,shut>.7?"닫힘":"다시 열림",sun);else if(z<18)tag(409,341,shut>.7?'배수 밸브 닫힘':'배수 밸브 열림',sun)
+ if(window.renderWater)inside(t,z,pressure,level,lift,shut);if(z>=25.4)tag(404,351,shut>.7?"닫힘":"다시 열림",sun);else if(z<18)tag(409,341,shut>.7?'배수 밸브 닫힘':'배수 밸브 열림',sun)
  else tag(337,548,lift>.3?'송수 밸브 열림':'역류 차단',sun)
  if(z>=21.8&&z<25.4)tag(419,197,'물탱크로 ↑',aqua)
  if(t>=13.42&&t<13.62)rect(0,0,540,960,'rgba(255,221,150,'+(.45*(13.62-t)/.2)+')')
@@ -104,7 +104,7 @@ function draw(t){
  if(!ready)return
  let i=cuts.findLastIndex(k=>t>=k[0]),[s,name,msg]=cuts[i]
  c.setTransform(2,0,0,2,0,0);c.lineCap=c.lineJoin='round'
- if(i===0||i===11){photo(0);spray(t,false)}
+ if(window.renderWater)renderWater(t,i,s);else if(i===0||i===11){photo(0);spray(t,false)}
  else if(i===10){photo(2);spray(t,true)}
  else if(i===1||i===2||i===9)landscape(t)
  else diagram(t)
@@ -124,13 +124,17 @@ function draw(t){
  }
  $('seek').value=t;$('time').textContent=fmt(t)+' / 00:36'
 }
-function move(t){pos=t;start=performance.now()-t*1000;draw(t)}
+function move(t){pos=t;start=performance.now()-t*1000/speed;draw(t)}
 function tick(now){
  if(!playing)return
- pos=Math.min(36,Math.max(0,(now-start)/1000));draw(pos)
+ pos=Math.min(36,Math.max(0,(now-start)*speed/1000));draw(pos)
  if(pos>=36)pause();else request=requestAnimationFrame(tick)
 }
-let request
+let request,speed=1
+if($("rate")){
+ $("rate").onchange=e=>{speed=+e.target.value;move(pos)}
+ $("step").onclick=()=>{pause();move(Math.min(36,pos+1/30))}
+}
 function pause(){playing=false;cancelAnimationFrame(request);$('play').textContent='▶ 재생'}
 function toggle(){
  if(playing)return pause()
@@ -141,4 +145,5 @@ $('reset').onclick=()=>{pause();move(0)}
 $('seek').oninput=e=>move(+e.target.value)
 document.onkeydown=e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}}
 Promise.all(art.map(a=>a.decode())).then(()=>{ready=true;move(pos)}).catch(()=>$('script').textContent='원화 파일을 불러오지 못했습니다.')
+
 

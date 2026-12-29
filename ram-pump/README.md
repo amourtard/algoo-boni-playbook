@@ -6,3 +6,6 @@ episode.html을 Chrome에서 연다. episode.js, style-reference.png, valley.png
 - 원리 검증 https://content.ces.ncsu.edu/hydraulic-ram-pumps
 - 특정 양정 수치는 사용하지 않았다. 단면도는 밸브 작동 순서 설명용이며 실제 유량과 압력을 계산한 결과는 아니다.
 - Chrome과 playwright-core가 있으면 node proof.cjs로 검수 동작을 확인한다.
+
+## 실시간 물 애니메이션 개정판
+episode.html은 dry.png와 hills.png의 마른 토출구에 water.js가 물줄기, 낙하 입자, 파문을 그린다. 외관은 2D 원화이고 유체는 시간 기반 연출이다. 재생 속도와 1/30초 이동을 지원한다. 기존 버전은 original.html이다.

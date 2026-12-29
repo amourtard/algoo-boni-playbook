@@ -1,0 +1,19 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>알고 보니 — 수격펌프 무음 검수</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b1c;color:#f7f4e7;font:15px/1.5 "Malgun Gothic",sans-serif}main{margin:auto;display:grid;grid-template-columns:auto minmax(300px,420px);gap:4vw;justify-content:center;align-items:center;min-height:100vh;padding:20px}
+canvas{display:block;width:min(48vw,calc((100vh - 124px)*.5625),520px);aspect-ratio:9/16;background:#142821;border-radius:8px;cursor:pointer}
+small,#time{color:#acc5bd;font-variant-numeric:tabular-nums}h1{line-height:1.32;font-size:clamp(22px,2vw,32px);letter-spacing:-1px;margin:12px 0}b{color:#f6ca81}p{margin:8px 0}button{background:#213434;color:inherit;border:none;padding:10px 14px;border-radius:6px;font:inherit;cursor:pointer}button:hover{background:#385050}input{width:100%;accent-color:#ffd38a;cursor:pointer}.bar{display:flex;align-items:center;justify-content:space-between;gap:6px}#play{background:#ffd38a;color:#202623;font-weight:bold}#list{max-height:42vh;overflow:auto}#list button{width:100%;display:flex;gap:18px;background:none;border-radius:0;border-bottom:1px solid #284040;text-align:left;font-size:14px}#list button.active,#list button:hover{background:#284748;color:#ffda95}article{background:#1a2d2c;padding:14px 18px;margin:16px 0;min-height:110px;border-left:3px solid #efb664}#script{font-size:17px}a{color:#afcfc6}footer{margin-top:15px}
+@media(max-width:720px){main{display:block;padding:12px}canvas{width:min(100%,40vh);margin:auto}aside{margin-top:20px}#list{max-height:none}}
+</style>
+<main><section><canvas id="frame" width="1080" height="1920" aria-label="수격펌프 무음 영상"></canvas>
+<input type="range" min="0" max="36" step=".01" value="0" id="seek" aria-label="재생 위치">
+<div class="bar"><button id="play">▶ 재생</button><button id="reset">처음으로</button><small id="time"></small></div></section>
+<aside><b>알고 보니　/　원리 편</b>
+<h1>전기 없이 계곡물을<br>산 위로 올리는 비밀</h1>
+<small>무음 검수본　·　36초　·　9:16　·　화자 미적용</small>
+<article><b id="current"></b><p id="script"></p></article>
+<div id="list"></div>
+<footer><small>AI 생성 재연 삽화와 작동 원리 애니메이션입니다.<br>실제 촬영이 아니며 시간과 크기는 설명용입니다.<br><a href="https://content.ces.ncsu.edu/hydraulic-ram-pumps" target="_blank">원리 확인 자료 · NC State Extension ↗</a></small></footer>
+</aside></main>
+<script src="episode.js"></script></html>
