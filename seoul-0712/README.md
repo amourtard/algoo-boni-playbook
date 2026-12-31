@@ -12,3 +12,7 @@ Google AI Studio Gemini 3.8 Flash TTS의 Zephyr 한 명으로 script.txt를 읽�
     ffmpeg -y -i timed.wav -af "loudnorm=I=-16:TP=-1.5:LRA=9" -ar 48000 -c:a aac -b:a 128k voice.m4a
 
 크롬에서 재생, 일시정지, 탐색, 화면비 전환, 컷 이동, 처음으로, 끝에서 자동 정지를 확인했다. 오디오의 재생 위치를 기준으로 화면과 자막을 갱신한다.
+
+## MP4 렌더링 완료
+
+node render.cjs 실행 시 Chrome과 ram-pump의 Playwright 및 FFmpeg를 사용해 morning.mp4를 생성한다. 720×1280 세로 30fps, 3030프레임, H.264, AAC. 주요 장면 6개와 원본 음성 스트림 일치를 확인했다. MP4는 저장소 제외 규칙에 따라 로컬에 보관한다.
