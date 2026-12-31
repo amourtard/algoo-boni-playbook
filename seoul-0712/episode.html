@@ -1,0 +1,80 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한 뼘의 아침  |  서울, 오전 7시 12분</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121519;color:#efece6;font:15px/1.6 "Malgun Gothic",sans-serif}main{max-width:1480px;margin:auto;padding:3vw}header,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:20px}h1{font-size:26px;letter-spacing:-1px;margin:0}small,time{color:#a4acb7;font-variant-numeric:tabular-nums}b,em{color:#edbf58;font-style:normal}section{display:grid;grid-template-columns:1fr 310px;gap:28px}canvas{display:block;width:100%;margin:auto;cursor:pointer}canvas.tall{width:min(100%,37vh)}button{background:#252b33;border:none;color:inherit;border-radius:5px;padding:9px 13px;cursor:pointer;font:inherit}button:hover,.on{background:#3a3630;color:#ffce62}#play{background:#e9bc56;color:#171819;font-weight:bold}input{width:100%;accent-color:#edbf58;margin:18px 0}time{margin-left:auto}#cuts{max-height:65vh;overflow:auto}#cuts button{width:100%;display:flex;gap:18px;text-align:left;margin-bottom:3px}article{padding:14px 18px;border-left:3px solid #edbf58;background:#1c2128;margin-top:20px}p{margin:5px 0}aside strong{display:block;margin-bottom:12px}footer{margin-top:16px;color:#a4acb7;font-size:13px}@media(max-width:850px){section{display:block}aside{margin-top:24px}#cuts{max-height:none}nav{gap:6px}button{font-size:13px}}
+</style>
+<main><header><div><small>알고 보니　 /　 단편 애니메이션 01</small><h1>한 뼘의 아침　<small>서울, 오전 7시 12분</small></h1></div><button id="mode">가로 16:9 보기</button></header>
+<section><div><canvas width="720" height="1280" class="tall" id="screen"></canvas>
+<input id="bar" aria-label="시간 이동" type="range" min="0" value="0" step=".01">
+<nav><button id="play" disabled>재생</button><button id="reset">처음으로</button><button id="prev">이전 컷</button><button id="next">다음 컷</button><time id="clock"></time></nav>
+<article><b id="now"></b><p id="line"></p><small id="story"></small></article>
+<footer>스토리 검수본 01　·　AI 생성 원화로 구성한 허구의 이야기　·　Google AI Studio · Zephyr 단일 화자　·　스페이스바 재생 및 정지</footer></div>
+<aside><strong>장면 목록</strong><div id="cuts"></div></aside></section></main>
+<audio preload="auto" id="voice" src="voice.m4a"></audio><script src="cues.js"></script><script>
+const voice=document.getElementById("voice")
+const el=x=>document.getElementById(x),v=el('screen'),ctx=v.getContext('2d')
+const art=['9825baaa','bddd3577','2e5cbf3b','7daecb4f','ae28a305'].map(n=>{let a=new Image;a.src=n+'.png';return a})
+// start, sheet, panel, framing, destination, title, action
+const shots=[
+[0,0,0,1.65,1,.55,.53,'07:12　매듭','딸이 발끝을 세워 아빠의 목도리를 여민다. 느슨한 매듭을 한 번 더 꾹 눌러 준다.'],
+[6,1,0,1.02,1.26,.65,.7,'현관 밖','아파트 현관을 나서자 입김이 난다. 남자는 목도리에 턱을 파묻고 가방끈을 고쳐 쥔다.'],
+[11,2,0,1.5,1,.5,.5,'횡단보도','한 방향으로 쏟아지는 사람들. 노란 목도리 하나만 잠깐 뒤를 돌아본다.'],
+[17,3,0,1,1.16,.42,.38,'08:03　만원 전동차','닫힌 문에 뺨과 손바닥이 눌린다. 올라간 어깨 사이로 겨우 숨을 내쉰다.'],
+[22,3,0,1.79,2,.38,.38,'입김','유리에 하얗게 번지는 숨. 아침에 딸이 묶어 준 매듭이 턱 밑까지 밀려왔다.'],
+[25,0,1,1.07,1,.39,.51,'09:00　업무 시작','외투를 벗자마자 자판으로 손이 간다. 등 뒤에서 목도리 한 올이 프린터에 걸린다.'],
+[31,0,1,1.5,1.9,.56,.81,'한 올','인쇄 버튼을 누를 때마다 노란 실이 팽팽해진다. 남자는 아직 모른다.'],
+[36,0,2,1,1.3,.34,.64,'인쇄 중','롤러가 실을 잡아당긴다. 하얀 종이에 노란 줄이 한 줄씩 찍힌다.'],
+[42,0,2,1.67,2,.67,.48,'남은 분량','인쇄 속도가 빨라진다. 마지막 한 올이 끌려가는 순간, 불이 꺼진다.'],
+[46,0,3,1,1.12,.79,.49,'20:48　출력 완료','아무도 없는 사무실. 남자의 키보다 높이 쌓인 서류 가장자리가 노랗게 빛난다.'],
+[52,0,3,1.8,2.25,.47,.47,'한 뼘','목을 더듬는다. 두 손에 걸쳐 남은 것은 한 뼘 남짓한 실뿐이다.'],
+[57,4,0,1,1.08,.34,.45,'21:36　만원 버스','밤 버스가 기울 때마다 사람들이 한 덩어리로 쏠린다. 남자가 빈 목을 빼고 하차 벨을 찾는다.'],
+[63,4,0,1.45,2,.77,.88,'닿지 않는 거리','한 뼘이면 닿는데. 손가락 끝이 허공을 긁는 사이, 정류장의 불빛이 멀어진다.'],
+[68,4,1,1.03,1.36,.75,.53,'늦은 귀가','딸은 토끼를 안고 잠들었다. 남자는 침대 옆에 앉아 주머니 속의 실을 꺼낸다.'],
+[76,0,0,1.78,1.97,.54,.54,'아침의 기억','그의 손에 남은 실 위로 아침에 매듭을 눌러 주던 작은 손이 겹친다.'],
+[79,4,2,1.65,1,.51,.5,'다시 07:12','다음 날 아침. 딸은 남은 실을 아빠 손목에 묶는다. 이번에도 매듭을 꾹 눌러 준다.'],
+[87,4,3,1.95,1,.53,.53,'다른 방향','어제 하차 벨에 닿지 못했던 손을 딸이 잡는다. 오늘은 아빠가 아이의 걸음에 맞춰 걷는다.'],
+[96,4,3,1,1,.53,.53,'한 뼘의 아침','출근하는 사람들 사이로 두 사람이 멀어진다.']]
+const end=101,bar=el('bar'),play=el('play'),fmt=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')
+bar.max=end
+let t=0,running=false,idx=-1,tall=true,raf
+const buttons=shots.map(([s,,,,,,,],i)=>{let b=document.createElement('button');b.innerHTML='<em>'+fmt(s)+'</em>'+shots[i][7];b.onclick=()=>seek(s);el('cuts').append(b);return b})
+function draw(){
+ let i=shots.findLastIndex(a=>a[0]<=t),[s,k,p,a,b,l,r,n,d]=shots[i],dt=t-s,u=dt/((shots[i+1]?.[0]??end)-s),q=.5-.5*Math.cos(Math.PI*u)
+ let A=art[k],W=v.width,H=v.height,nx=k===0||k===4?2:1,ny=k===1||k===2?1:2,w=A.width/nx,h=A.height/ny,z=(a+(b-a)*q)*(tall?.6:1)
+ let sw=Math.min(w-8,(h-8)*W/H)/Math.max(1,z),sh=sw*H/W
+ let bounded=(x,L)=>Math.max(4,Math.min(L-4,x)),fx=l+(r-l)*q,fy=[.5,.38,.45,.5,.48,.5,.72,.47,.52,.48,.7,.42,.35,.54,.52,.49,.63,.5][i]
+ let sway=[3,4,11,12].includes(i)?Math.sin(5*t)*.005:0
+ ctx.drawImage(A,p%nx*w+bounded((fx+sway)*w-sw/2,w-sw),Math.floor(p/nx)*h+bounded(fy*h-sh/2,h-sh),sw,sh,0,0,W,H)
+ if([3,4,11,12].includes(i)){let x=((t*1.32)%1)*W*1.6-W*.3,g=ctx.createLinearGradient(x,0,x+W*.23,0);g.addColorStop(0,'transparent');g.addColorStop(.5,'#fff4db35');g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+ if(i===8||i===13||i===17){ctx.fillStyle='rgba(7,9,11,'+Math.min(1,Math.max(0,(u-.74)*4))+')';ctx.fillRect(0,0,W,H)}
+ if(i===17){ctx.globalAlpha=Math.min(1,dt);ctx.fillStyle='#ffcf5c';ctx.textAlign='center';ctx.font='bold '+W*.066+'px Malgun Gothic';ctx.fillText('한 뼘의 아침',W/2,H*.52);ctx.globalAlpha=1}
+ const cue=cues.find(([s,e])=>t>=s&&t<e)
+if(cue){
+ const msg=cue[2],limit=tall?16:26
+ let rows=[msg]
+ if(msg.length>limit){
+ const mid=msg.split('').map((a,j)=>a===' '?j:-1).filter(x=>x>0).sort((a,b)=>Math.abs(a-msg.length/2)-Math.abs(b-msg.length/2))[0]
+ rows=[msg.slice(0,mid),msg.slice(mid+1)]
+ }
+ ctx.font='bold '+(tall?35:34)+'px "Malgun Gothic", sans-serif';ctx.textAlign='center'
+ const bw=Math.max(...rows.map(r=>ctx.measureText(r).width))+48,by=H*(tall?.82:.90)-(rows.length-1)*46
+ ctx.fillStyle='rgba(4,9,15,.8)';ctx.fillRect((W-bw)/2,by-38,bw,rows.length*46+10)
+ ctx.fillStyle='#fff9e4';rows.forEach((r,j)=>ctx.fillText(r,W/2,by+j*46,W-32))
+}
+if(i!==idx){
+ el('line').textContent=cues.filter(([a,b])=>a<(shots[i+1]?.[0]??end)&&b>s).map(x=>x[2]).join(' ')||'잠시 말이 없는 장면';buttons[idx]?.classList.remove('on');buttons[i].classList.add('on');el('now').textContent=(i+1)+' / '+shots.length+'　'+n;el('story').textContent=d;idx=i;let list=el('cuts');list.scrollTop=buttons[i].offsetTop-buttons[0].offsetTop-list.clientHeight/2}
+ bar.value=t;el('clock').textContent=fmt(t)+' / '+fmt(end)
+}
+function seek(x){t=x;voice.currentTime=x;draw()}
+function stop(){voice.pause();cancelAnimationFrame(raf);running=false;play.textContent='재생'}
+function tick(){t=Math.min(end,voice.currentTime);draw();if(t>=end)stop();else raf=requestAnimationFrame(tick)}
+function toggle(){if(play.disabled)return;if(running)return stop();running=true;play.textContent='일시정지';seek(t>=end?0:t);voice.play().catch(stop);tick()}
+voice.onended=()=>{stop();t=end;draw()};Promise.all(art.map(a=>a.decode())).then(()=>{play.disabled=false;draw()})
+play.onclick=v.onclick=toggle;bar.oninput=()=>seek(+bar.value);el('reset').onclick=()=>{stop();seek(0)}
+el('prev').onclick=()=>seek(shots[Math.max(0,idx-1)][0]);el('next').onclick=()=>seek(shots[Math.min(shots.length-1,idx+1)][0])
+el('mode').onclick=()=>{tall=!tall;v.width=tall?720:1280;v.height=tall?1280:720;v.classList.toggle('tall',tall);el('mode').textContent=tall?'가로 16:9 보기':'세로 9:16 보기';draw()}
+document.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();toggle()}}
+</script></html>
+
+
+
