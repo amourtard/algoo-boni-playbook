@@ -16,3 +16,9 @@ Google AI Studio Gemini 3.8 Flash TTS의 Zephyr 한 명으로 script.txt를 읽�
 ## MP4 렌더링 완료
 
 node render.cjs 실행 시 Chrome과 ram-pump의 Playwright 및 FFmpeg를 사용해 morning.mp4를 생성한다. 720×1280 세로 30fps, 3030프레임, H.264, AAC. 주요 장면 6개와 원본 음성 스트림 일치를 확인했다. MP4는 저장소 제외 규칙에 따라 로컬에 보관한다.
+
+## 38초 쇼츠 검수본
+
+review38.html을 Chrome에서 연다. 원본과 독립된 16컷 세로 편집본이다. 프린터부터 시작하고 마지막 손잡는 장면에서 끝낸다. 인물은 기존 AI 원화에 국소 삼각형 메시 변형을 적용했다. 롤러, 실, 인쇄선, 낙하하는 종이는 Canvas로 그린다.
+
+Google AI Studio Zephyr 녹음 9구간을 사용한다. Sound로 만든 38초 효과음은 foley.m4a에 보관한다. node mix38.cjs로 mix38.m4a와 lines38.js를 다시 만들 수 있다. 2.5초의 문구는 화면 전용이다. 크롬 재생, 정지, 탐색, 컷 이동, 초기화, 종료와 전 구간 믹스를 확인했다. 38초 버전은 검수 단계다.

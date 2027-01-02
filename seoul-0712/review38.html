@@ -1,0 +1,169 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한 뼘의 아침  |  38초 편집본</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121519;color:#efece6;font:15px/1.6 "Malgun Gothic",sans-serif}main{max-width:1480px;margin:auto;padding:3vw}header,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:20px}h1{font-size:26px;letter-spacing:-1px;margin:0}small,time{color:#a4acb7;font-variant-numeric:tabular-nums}b,em{color:#edbf58;font-style:normal}section{display:grid;grid-template-columns:1fr 310px;gap:28px}canvas{display:block;width:100%;margin:auto;cursor:pointer}canvas.tall{width:min(100%,37vh)}button{background:#252b33;border:none;color:inherit;border-radius:5px;padding:9px 13px;cursor:pointer;font:inherit}button:hover,.on{background:#3a3630;color:#ffce62}#play{background:#e9bc56;color:#171819;font-weight:bold}input{width:100%;accent-color:#edbf58;margin:18px 0}time{margin-left:auto}#cuts{max-height:65vh;overflow:auto}#cuts button{width:100%;display:flex;gap:18px;text-align:left;margin-bottom:3px}article{padding:14px 18px;border-left:3px solid #edbf58;background:#1c2128;margin-top:20px}p{margin:5px 0}aside strong{display:block;margin-bottom:12px}footer{margin-top:16px;color:#a4acb7;font-size:13px}@media(max-width:850px){section{display:block}aside{margin-top:24px}#cuts{max-height:none}nav{gap:6px}button{font-size:13px}}
+</style>
+<main><header><div><small>알고 보니　 /　 단편 애니메이션 01</small><h1>한 뼘의 아침　<small>38초 편집본</small></h1></div><small>09 : 16　/　38 SEC</small></header>
+<section><div><canvas width="720" height="1280" class="tall" id="screen"></canvas>
+<input id="bar" aria-label="시간 이동" type="range" min="0" value="0" step=".01">
+<nav><button id="play" disabled>재생</button><button id="reset">처음으로</button><button id="prev">이전 컷</button><button id="next">다음 컷</button><time id="clock"></time></nav>
+<article><b id="now"></b><p id="line"></p><small id="story"></small></article>
+<footer>38초 검수본 · 효과음 포함　·　AI 생성 원화로 구성한 허구의 이야기　·　Google AI Studio · Zephyr 단일 화자　·　스페이스바 재생 및 정지</footer></div>
+<aside><strong>장면 목록</strong><div id="cuts"></div></aside></section></main>
+<audio preload="auto" id="voice" src="mix38.m4a"></audio><script src="lines38.js"></script><script>
+const voice=document.getElementById("voice")
+const el=x=>document.getElementById(x),v=el('screen'),ctx=v.getContext('2d')
+const art=['9825baaa','bddd3577','2e5cbf3b','7daecb4f','ae28a305'].map(n=>{let a=new Image;a.src=n+'.png';return a})
+// start, sheet, panel, framing, destination, title, action
+const shots=[
+[0,0,2,1.22,1,.51,.45,'걸렸다','회전하는 롤러와 노란 실'],
+[2.5,0,1,1,1.1,.82,.37,'야근의 대가','화면 문구 · 회사가 내 시간을 먹고 있었다.'],
+[5,0,0,1,1.16,.49,.57,'아침의 약속','딸이 목도리를 여민다.'],
+[8,3,0,1.12,1,.295,.305,'만원 전동차','차체가 흔들리며 얼굴이 유리에 눌린다.'],
+[10.6,0,1,1.18,1,.24,.24,'출근','키보드를 두드린다.'],
+[12.5,0,2,1,1.27,.56,.59,'한 장만','종이 이송과 실의 움직임이 빨라진다.'],
+[14.55,0,1,1.1,1.24,.38,.42,'한 올씩','목이 뒤로 당겨진다.'],
+[16.2,0,2,1.35,1.04,.6,.5,'열 장','롤러가 멈춘다.'],
+[18.6,0,3,1,1,.81,.52,'빈 사무실','서류 더미에서 아빠에게 시선이 옮겨간다.'],
+[20.1,0,3,1.45,1.17,.47,.46,'한 뼘','고개를 숙이고 두 손을 벌린다.'],
+[23.45,4,1,1.03,1,.39,.48,'늦은 귀가','아빠가 손을 내린다.'],
+[25.75,4,1,1.15,1.23,.83,.84,'잠든 아이','이불이 오르내린다.'],
+[28.25,0,0,1.43,1.18,.60,.55,'다시 아침','어제의 매듭을 떠올린다.'],
+[30,4,2,1,1.32,.49,.5,'팔찌','두 손이 실을 당긴다.'],
+[33.75,4,2,1.55,1.12,.51,.49,'매듭','노란 매듭이 조여진다.'],
+[36.35,4,3,1.4,1,.53,.54,'함께','맞잡은 손으로 끝난다.']]
+const end=38,bar=el('bar'),play=el('play'),fmt=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')
+bar.max=end
+let t=0,running=false,idx=-1,tall=true,raf
+const buttons=shots.map(([s],i)=>{let b=document.createElement('button');b.innerHTML='<em>'+fmt(s)+'</em>'+shots[i][7];b.onclick=()=>seek(s);el('cuts').append(b);return b})
+// Joint weights in panel coordinates. Interpolate each triangle in source space.
+const sheet=document.createElement('canvas'),g=sheet.getContext('2d')
+sheet.width=870;sheet.height=489
+function rig(A,sx,sy,w,h,bones){
+ g.drawImage(A,sx,sy,w,h,0,0,870,489)
+ const grid=[]
+ for(let y=0;y<=168;y+=8){
+ let row=[]
+ for(let x=0;x<=296;x+=8){
+ let X=x,Y=y
+ for(let [cx,cy,rx,ry,dx,dy,angle=0] of bones){
+ let a=x-cx,b=y-cy,f=Math.max(0,1-(a/rx)**2-(b/ry)**2);f=f*f*(3-2*f)
+ X+=f*(dx-b*angle);Y+=f*(dy+a*angle)
+ }
+ row.push([x,y,X,Y])
+ }
+ grid.push(row)
+ }
+ function tri(a,b,c){
+ if([a,b,c].every(([x,y,X,Y])=>x===X&&y===Y))return
+ let [x,y,X,Y]=a,l=(b[2]-X)/(b[0]-x),m=(b[3]-Y)/(b[0]-x),n=(c[2]-X)/(c[1]-y),o=(c[3]-Y)/(c[1]-y)
+ g.save();g.setTransform(3*l,3*m,3*n,3*o,3*(X-l*x-n*y),3*(Y-m*x-o*y))
+ g.beginPath()
+ for(let p of [a,b,c])g.lineTo(p[0]+(p[0]-x-(b[0]-x)/3)*.07,p[1]+(p[1]-y-(c[1]-y)/3)*.07)
+ g.closePath();g.clip();g.drawImage(A,sx,sy,w,h,0,0,290,163);g.restore()
+ }
+ for(let j=1;j<grid.length;j++)for(let k=1;k<grid[j].length;k++){
+ let a=grid[j-1][k-1],b=grid[j-1][k],c=grid[j][k-1],d=grid[j][k]
+ tri(a,b,c);tri(d,c,b)
+ }
+}
+function draw(){
+ let i=shots.findLastIndex(a=>a[0]<=t),[s,k,p,a,b,l,r,n,d]=shots[i],dt=t-s,u=dt/((shots[i+1]?.[0]??end)-s),q=.5-.5*Math.cos(Math.PI*u)
+ let A=art[k],W=v.width,H=v.height,w=A.width/(k===3?1:2),h=A.height/2,z=a+(b-a)*q
+ let bones=[],sin=Math.sin,breath=sin(t*3),pull=sin(q*Math.PI),F=1-Math.pow(1-u,3)
+ if(k===0&&p===0)bones=[[180,73,46,40,6*pull,-9*pull,-.12*pull],[132,98,47,41,4*pull,-5*pull],[157,34,48,51,-3*q,5*q,.08*q],[122,65,17,14,0,sin(t*21)*.85]]
+ if(k===0&&p===1)bones=[[55,121,34,19,0,2*sin(25*t)],[78,129,29,16,1,2*sin(31*t)],[95,48,52,68,7*pull,-3*pull,.09*pull],[190,133,61,29,2,-8*pull]]
+ if(k===3)bones=[[91,80,65,73,4*breath,3*sin(t*5)],[39,121,36,42,1,5*breath]]
+ if(k===0&&p===3)bones=[[130,73,44,58,0,7*q,.09*q],[119,120,21,23,-5*q,2*q],[151,120,22,24,5*q,-2*q],[135,125,15,17,0,-6*q]]
+ if(k===4&&p===1)bones=[[142,94,50,60,4*q,13*q,.12*q],[124,35,48,56,4*q,6*q],[240,135,60,40,0,2*breath]]
+ if(k===4&&p===2){let f=i===13?pull:F;bones=[[112,73,42,37,-8*f,2*f,-.1*f],[181,100,39,44,9*f,4*f,.13*f],[146,78,12,13,0,2*f]]}
+ if(k===4&&p===3)bones=[[154,106,44,51,4*breath,3*breath],[121,79,38,70,0,3*sin(t*9)],[196,54,43,70,0,3*sin(t*9+1)]]
+ rig(A,p%2*w,Math.floor(p/2)*h,w,h,bones)
+ g.save();g.scale(3,3)
+ if(i===8){
+ // Sheets settle onto the stack, pivoting around their leading edges.
+ for(let j=0;j<4;j++){
+ let a=Math.max(0,Math.min(1,(dt-j*.21)/.59))
+ if(!a)continue
+ g.save();g.translate(229,12-j*1.2-41*(1-a*a));g.rotate(-.38*(1-a))
+ g.beginPath();g.moveTo(0,0);g.lineTo(17,-6);g.lineTo(54,-4);g.lineTo(38,3);g.closePath()
+ g.fillStyle='#ece2cb';g.fill();g.strokeStyle='#725630';g.lineWidth=.6;g.stroke();g.restore()
+ }}
+ if(k===0&&p===2)printer(Math.min(t,18.45))
+ if(k===4&&p===2){
+ let f=i===13?pull:F
+ g.lineCap='round'
+ for(let j of [-1,1]){
+ g.beginPath();g.moveTo(147,77+2*f);g.quadraticCurveTo(148+j*10,76+5*f,147+j*(10+9*f),77+j*4+3*f)
+ g.strokeStyle='#97530d';g.lineWidth=2.3;g.stroke();g.strokeStyle='#ffdc66';g.lineWidth=1;g.stroke()
+ }}
+ g.restore()
+ let sh=159/z,sw=sh*W/H,fx=l+(r-l)*q,fy=[.43,.61,.43,.52,.66,.59,.39,.41,.5,.68,.48,.67,.43,.51,.49,.65][i]
+ let clamp=(x,L)=>Math.max(2,Math.min(L-2,x))
+ ctx.drawImage(sheet,3*clamp(290*fx-sw/2+(k===3?2*sin(6*t):0),290-sw),3*clamp(163*fy-sh/2,163-sh),3*sw,3*sh,0,0,W,H)
+ if(k===3){let x=(dt*1.6%1)*1200-300,L=ctx.createLinearGradient(x,0,x+300,0);L.addColorStop(0,'transparent');L.addColorStop(.5,'#fff8da44');L.addColorStop(1,'transparent');ctx.fillStyle=L;ctx.fillRect(0,0,W,H)}
+ if(i===1){ctx.fillStyle='#11151cef';ctx.fillRect(0,836,720,185);ctx.textAlign='center';ctx.font='bold 58px Malgun Gothic';ctx.fillStyle='white';ctx.fillText('회사가 내 시간을',360,913);ctx.fillStyle='#ffd351';ctx.fillText('먹고 있었다.',360,986)}
+ const cue=cues.find(([s,e])=>t>=s&&t<e)
+if(cue){
+ const msg=cue[2],limit=tall?16:26
+ let rows=[msg]
+ if(msg.length>limit){
+ const mid=msg.split('').map((a,j)=>a===' '?j:-1).filter(x=>x>0).sort((a,b)=>Math.abs(a-msg.length/2)-Math.abs(b-msg.length/2))[0]
+ rows=[msg.slice(0,mid),msg.slice(mid+1)]
+ }
+ ctx.font='bold '+(tall?35:34)+'px "Malgun Gothic", sans-serif';ctx.textAlign='center'
+ const bw=Math.max(...rows.map(r=>ctx.measureText(r).width))+48,by=H*(tall?.82:.90)-(rows.length-1)*46
+ ctx.fillStyle='rgba(4,9,15,.8)';ctx.fillRect((W-bw)/2,by-38,bw,rows.length*46+10)
+ ctx.fillStyle='#fff9e4';rows.forEach((r,j)=>ctx.fillText(r,W/2,by+j*46,W-32))
+}
+if(i!==idx){
+ el('line').textContent=cues.filter(([a,b])=>a<(shots[i+1]?.[0]??end)&&b>s).map(x=>x[2]).join(' ')||(i===1?d:'효과음');buttons[idx]?.classList.remove('on');buttons[i].classList.add('on');el('now').textContent=(i+1)+' / '+shots.length+'　'+n;el('story').textContent=d;idx=i;let list=el('cuts');list.scrollTop=buttons[i].offsetTop-buttons[0].offsetTop-list.clientHeight/2}
+ bar.value=t;el('clock').textContent=fmt(t)+' / '+fmt(end)
+}
+function seek(x){t=x;voice.currentTime=x;draw()}
+function stop(){voice.pause();cancelAnimationFrame(raf);running=false;play.textContent='재생'}
+function tick(){t=Math.min(end,voice.currentTime);draw();if(t>=end)stop();else raf=requestAnimationFrame(tick)}
+function toggle(){if(play.disabled)return;if(running)return stop();running=true;play.textContent='일시정지';seek(t>=end?0:t);voice.play().catch(stop);tick()}
+voice.onended=()=>{stop();t=end;draw()};Promise.all(art.map(a=>a.decode())).then(()=>{play.disabled=false;draw()})
+play.onclick=v.onclick=toggle;bar.oninput=()=>seek(+bar.value);el('reset').onclick=()=>{stop();seek(0)}
+el('prev').onclick=()=>seek(shots[Math.max(0,idx-1)][0]);el('next').onclick=()=>seek(shots[Math.min(shots.length-1,idx+1)][0])
+
+document.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();toggle()}}
+function printer(time){
+ const phase=time*3+Math.max(0,time-12)**2*.28
+ g.save()
+ g.beginPath();g.moveTo(94,94);g.lineTo(247,94);g.lineTo(272,163);g.lineTo(25,163);g.closePath();g.clip()
+ const paper=g.createLinearGradient(0,93,0,164)
+ paper.addColorStop(0,'#806c59');paper.addColorStop(.15,'#ddd0bc');paper.addColorStop(1,'#fff6e9')
+ g.fillStyle=paper;g.fillRect(0,93,290,75)
+ for(let j=0;j<10;j++){
+ let a=(j+phase%1)/10,y=94+68*(a*.55+a*a*.45)
+ g.fillStyle='#b47719';g.fillRect(101-64*a,y,138+89*a,1+a)
+ g.fillStyle='#f4c55c';g.fillRect(101-64*a,y,138+89*a,.6)
+ }
+ g.restore()
+ for(let j=0;j<13;j++){
+ let a=(j+phase%1)/13
+ g.fillStyle='rgba(255,242,216,'+(.23*Math.sin(a*Math.PI))+')'
+ g.fillRect(156,35+26*a,76,.55);g.fillRect(156,66+25*(1-a),76,.55)
+ }
+ g.lineCap='round'
+ for(let j=0;j<8;j++){
+ g.beginPath()
+ for(let x=0;x<179;x+=2){
+ let y=56+.033*x+Math.sin(x*.36-10*phase+j)*1.6+Math.sin(x*.06+phase*3)*(1-x/179)*3
+ g.lineTo(x,y)
+ }
+ g.lineWidth=j?1.1:5;g.strokeStyle=['#865111','#e59c13','#a76616','#ffd769'][j%4];g.stroke()
+ }
+ for(let j=0;j<22;j++){
+ let x=(j*47+phase*39)%172
+ g.fillStyle='#ffcf63';g.fillRect(x,59+Math.sin(j*11+phase)*8,1.7,.7)
+ }
+}
+</script></html>
+
+
+
+
+
